@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Manual de usuario de BANK2.0: guía para configurar y usar la billetera, administrar criptoactivos, explorar NFT y acceder a las demás funciones de la app.">
+  <meta name="description" content="Manual de usuario de BANK2.0 disponible en varios idiomas.">
   <meta name="theme-color" content="#090b14">
   <title>Manual de usuario | BANK2.0</title>
+
   <style>
     :root {
       color-scheme: dark;
@@ -16,10 +17,8 @@
       --muted: #aab4ca;
       --line: #293149;
       --cyan: #62e5ee;
-      --violet: #ad91ff;
       --green: #84e2b0;
       --yellow: #ffda7a;
-      --red: #ff9090;
       --max-width: 1120px;
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI",
                    Roboto, Arial, sans-serif;
@@ -45,6 +44,8 @@
     a { color: var(--cyan); }
     a:hover { color: white; }
 
+    button, select { font: inherit; }
+
     .container {
       width: min(var(--max-width), calc(100% - 36px));
       margin: 0 auto;
@@ -55,12 +56,12 @@
       top: 0;
       z-index: 5;
       border-bottom: 1px solid var(--line);
-      background: #090b14eF;
+      background: #090b14ef;
       backdrop-filter: blur(14px);
     }
 
     .nav {
-      min-height: 66px;
+      min-height: 72px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -68,21 +69,57 @@
     }
 
     .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
       color: var(--text);
       font-weight: 850;
       letter-spacing: .08em;
       text-decoration: none;
     }
 
-    .brand span { color: var(--cyan); }
+    .brand img {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      border-radius: 12px;
+    }
 
-    .nav a:last-child {
+    .brand-name span { color: var(--cyan); }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .nav-right > a {
       font-size: .92rem;
       text-decoration: none;
     }
 
-    .hero {
-      padding: 82px 0 56px;
+    select {
+      max-width: 180px;
+      padding: 9px 11px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      color: var(--text);
+      background: var(--surface);
+    }
+
+    .hero { padding: 72px 0 48px; }
+
+    .hero-brand {
+      width: 88px;
+      height: 88px;
+      margin-bottom: 20px;
+      object-fit: contain;
+      border: 1px solid var(--line);
+      border-radius: 23px;
+      background: var(--surface);
+      box-shadow: 0 12px 40px #0007;
     }
 
     .eyebrow {
@@ -100,6 +137,7 @@
     }
 
     h1, h2, h3 { line-height: 1.2; }
+
     h1 {
       max-width: 850px;
       margin: 0;
@@ -107,9 +145,7 @@
       letter-spacing: -.055em;
     }
 
-    h1 span {
-      color: var(--cyan);
-    }
+    h1 span { color: var(--cyan); }
 
     .hero p {
       max-width: 730px;
@@ -127,14 +163,17 @@
 
     .button {
       display: inline-block;
-      padding: 11px 17px;
+      padding: 10px 15px;
       border: 1px solid var(--line);
       border-radius: 12px;
       color: var(--text);
       background: var(--surface);
       font-weight: 700;
       text-decoration: none;
+      cursor: pointer;
     }
+
+    .button:hover { border-color: var(--cyan); }
 
     .button.primary {
       border-color: transparent;
@@ -250,7 +289,6 @@
       font-size: .85rem;
     }
 
-    .good { color: var(--green) !important; }
     .warning { color: var(--yellow) !important; }
 
     details {
@@ -276,6 +314,15 @@
       font-size: .9rem;
     }
 
+    [dir="rtl"] { text-align: right; }
+    [dir="rtl"] aside ul,
+    [dir="rtl"] .section ul,
+    [dir="rtl"] .section ol {
+      padding-left: 0;
+      padding-right: 22px;
+    }
+    [dir="rtl"] .tag { margin: 4px 0 4px 5px; }
+
     @media (max-width: 800px) {
       .layout { grid-template-columns: 1fr; }
       aside { position: static; }
@@ -286,87 +333,175 @@
       }
     }
 
+    @media (max-width: 600px) {
+      .nav {
+        align-items: flex-start;
+        padding: 12px 0;
+      }
+
+      .nav-right { gap: 7px; }
+      select { max-width: 150px; }
+    }
+
     @media (max-width: 520px) {
       .container { width: min(100% - 24px, var(--max-width)); }
-      .hero { padding-top: 56px; }
-      .grid { grid-template-columns: 1fr; }
-      aside ul { grid-template-columns: 1fr; }
+      .hero { padding-top: 48px; }
+      .grid, aside ul { grid-template-columns: 1fr; }
+      .nav { flex-direction: column; }
+      .nav-right { justify-content: flex-start; }
+    }
+
+    @media print {
+      :root { color-scheme: light; }
+
+      body {
+        color: #172033;
+        background: #fff;
+        font-size: 11pt;
+      }
+
+      .topbar {
+        position: static;
+        background: #fff;
+        border-bottom: 1px solid #ccc;
+      }
+
+      .nav-right,
+      aside,
+      .hero-actions,
+      .notice,
+      .footer {
+        display: none !important;
+      }
+
+      .brand { color: #172033; }
+
+      .hero {
+        padding: 16px 0 24px;
+        break-after: avoid;
+      }
+
+      .hero-brand {
+        width: 58px;
+        height: 58px;
+        box-shadow: none;
+      }
+
+      .layout { display: block; padding: 0; }
+
+      .section {
+        break-inside: avoid;
+        color: #172033;
+        background: #fff;
+        border: 1px solid #bbb;
+        box-shadow: none;
+      }
+
+      .section p,
+      .section li,
+      .card p,
+      .tag {
+        color: #333 !important;
+      }
+
+      .card,
+      details {
+        background: #fff;
+        border-color: #bbb;
+      }
+
+      a { color: #145d68; }
+
+      h1, h2, h3, summary { color: #111827; }
+
+      details > * { display: block; }
     }
   </style>
 </head>
+
 <body>
   <header class="topbar">
     <div class="container nav">
-      <a class="brand" href="#inicio">BANK<span>2.0</span></a>
-      <a href="https://github.com/MaxStudiotoken/Manual_Wallet_BANK2.0">Repositorio del manual ↗</a>
+      <a class="brand" href="#inicio" aria-label="BANK2.0">
+        <img src="bank20solana.png" alt="Logo de BANK2.0">
+        <span class="brand-name">BANK<span>2.0</span></span>
+      </a>
+
+      <div class="nav-right">
+        <label for="language" id="language-label">Idioma</label>
+        <select id="language" aria-labelledby="language-label">
+          <option value="es">Español</option>
+          <option value="en">English</option>
+          <option value="fr">Français</option>
+          <option value="de">Deutsch</option>
+          <option value="it">Italiano</option>
+          <option value="pt">Português</option>
+          <option value="ru">Русский</option>
+          <option value="zh">中文</option>
+          <option value="ja">日本語</option>
+          <option value="ar">العربية</option>
+        </select>
+        <button class="button" id="download-pdf" type="button" data-i18n="downloadPdf">
+          Descargar PDF
+        </button>
+        <a href="https://github.com/MaxStudiotoken/Manual_Wallet_BANK2.0"
+           data-i18n="repo">Repositorio ↗</a>
+      </div>
     </div>
   </header>
 
   <div class="container">
     <section class="hero" id="inicio">
-      <span class="eyebrow">Guía de usuario</span>
-      <h1>Tu guía para usar <span>BANK2.0</span></h1>
-      <p>
-        Aprende a orientarte por la aplicación, preparar tu billetera,
-        recibir y enviar activos, explorar las herramientas disponibles
-        y cuidar tus credenciales.
-      </p>
+      <img class="hero-brand" src="bank20solana.png" alt="Logo de BANK2.0">
+      <span class="eyebrow" data-i18n="eyebrow">Guía de usuario</span>
+      <h1 data-i18n="heroTitle">Tu guía para usar <span>BANK2.0</span></h1>
+      <p data-i18n="heroText">Aprende a orientarte por la aplicación, preparar tu billetera, recibir y enviar activos, explorar las herramientas disponibles y cuidar tus credenciales.</p>
       <div class="hero-actions">
-        <a class="button primary" href="#primeros-pasos">Empezar</a>
-        <a class="button" href="#seguridad">Leer consejos de seguridad</a>
+        <a class="button primary" href="#primeros-pasos" data-i18n="start">Empezar</a>
+        <a class="button" href="#seguridad" data-i18n="securityButton">Leer consejos de seguridad</a>
       </div>
     </section>
 
     <div class="notice">
-      <strong>Antes de empezar:</strong> BANK2.0 permite interactuar con
-      criptoactivos y servicios de terceros. Las redes, comisiones,
-      saldos, confirmaciones y disponibilidad dependen de cada blockchain
-      y de la configuración vigente de la aplicación. Revisa cada operación
-      antes de confirmarla.
+      <strong data-i18n="noticeTitle">Antes de empezar:</strong>
+      <span data-i18n="noticeText">BANK2.0 permite interactuar con criptoactivos y servicios de terceros. Las redes, comisiones, saldos, confirmaciones y disponibilidad dependen de cada blockchain y de la configuración vigente de la aplicación. Revisa cada operación antes de confirmarla.</span>
     </div>
 
     <div class="layout">
-      <aside aria-label="Contenido del manual">
-        <h2>En esta guía</h2>
+      <aside aria-label="Contenido del manual" data-i18n-aria="tocAria">
+        <h2 data-i18n="toc">En esta guía</h2>
         <ul>
-          <li><a href="#primeros-pasos">Primeros pasos</a></li>
-          <li><a href="#billetera">Billetera y redes</a></li>
-          <li><a href="#recibir">Recibir activos</a></li>
-          <li><a href="#enviar">Enviar activos</a></li>
-          <li><a href="#nft">NFT y mercados</a></li>
-          <li><a href="#staking">Staking</a></li>
-          <li><a href="#juegos">Juegos y recompensas</a></li>
-          <li><a href="#alertas">Alertas y mensajes</a></li>
-          <li><a href="#contactos">Contactos</a></li>
-          <li><a href="#seguridad">Seguridad</a></li>
-          <li><a href="#ayuda">Ayuda y problemas</a></li>
-          <li><a href="#glosario">Glosario</a></li>
+          <li><a href="#primeros-pasos" data-i18n="navGettingStarted">Primeros pasos</a></li>
+          <li><a href="#billetera" data-i18n="navWallet">Billetera y redes</a></li>
+          <li><a href="#recibir" data-i18n="navReceive">Recibir activos</a></li>
+          <li><a href="#enviar" data-i18n="navSend">Enviar activos</a></li>
+          <li><a href="#nft" data-i18n="navNft">NFT y mercados</a></li>
+          <li><a href="#staking" data-i18n="navStaking">Staking</a></li>
+          <li><a href="#juegos" data-i18n="navGames">Juegos y recompensas</a></li>
+          <li><a href="#alertas" data-i18n="navAlerts">Alertas y mensajes</a></li>
+          <li><a href="#contactos" data-i18n="navContacts">Contactos</a></li>
+          <li><a href="#seguridad" data-i18n="navSecurity">Seguridad</a></li>
+          <li><a href="#ayuda" data-i18n="navHelp">Ayuda y problemas</a></li>
+          <li><a href="#glosario" data-i18n="navGlossary">Glosario</a></li>
         </ul>
       </aside>
 
       <main>
         <section class="section" id="primeros-pasos">
-          <h2>1. Primeros pasos</h2>
+          <h2 data-i18n="s1Title">1. Primeros pasos</h2>
           <ol>
-            <li>Instala BANK2.0 desde una fuente oficial y comprueba el nombre del desarrollador.</li>
-            <li>Abre la aplicación y sigue las instrucciones que aparezcan en pantalla.</li>
-            <li>Configura el bloqueo o PIN si la app ofrece esa opción.</li>
-            <li>Lee con calma cualquier aviso sobre creación, importación o recuperación de billetera.</li>
-            <li>Antes de operar, identifica la red y el activo que vas a utilizar.</li>
+            <li data-i18n="s1a">Instala BANK2.0 desde una fuente oficial y comprueba el nombre del desarrollador.</li>
+            <li data-i18n="s1b">Abre la aplicación y sigue las instrucciones que aparezcan en pantalla.</li>
+            <li data-i18n="s1c">Configura el bloqueo o PIN si la app ofrece esa opción.</li>
+            <li data-i18n="s1d">Lee con calma cualquier aviso sobre creación, importación o recuperación de billetera.</li>
+            <li data-i18n="s1e">Antes de operar, identifica la red y el activo que vas a utilizar.</li>
           </ol>
-          <p>
-            Los nombres exactos de botones pueden cambiar entre versiones.
-            Sigue siempre los avisos que muestre la versión instalada.
-          </p>
+          <p data-i18n="s1Note">Los nombres exactos de botones pueden cambiar entre versiones. Sigue siempre los avisos que muestre la versión instalada.</p>
         </section>
 
         <section class="section" id="billetera">
-          <h2>2. Billetera y redes</h2>
-          <p>
-            BANK2.0 está diseñada como una billetera de criptoactivos con
-            funciones para distintas redes. La disponibilidad de cada activo
-            depende de la versión y configuración de la aplicación.
-          </p>
+          <h2 data-i18n="s2Title">2. Billetera y redes</h2>
+          <p data-i18n="s2Intro">BANK2.0 está diseñada como una billetera de criptoactivos con funciones para distintas redes. La disponibilidad de cada activo depende de la versión y configuración de la aplicación.</p>
           <div>
             <span class="tag">Bitcoin</span>
             <span class="tag">Ethereum</span>
@@ -374,228 +509,170 @@
             <span class="tag">BNB Smart Chain</span>
             <span class="tag">Solana</span>
           </div>
-          <h3>Comprueba siempre estos datos</h3>
+          <h3 data-i18n="s2CheckTitle">Comprueba siempre estos datos</h3>
           <ul>
-            <li>Que la red seleccionada coincida con la red de la dirección receptora.</li>
-            <li>Que el activo sea compatible con esa red.</li>
-            <li>Que tengas saldo suficiente para el importe y la comisión de red.</li>
-            <li>Que la dirección esté completa y no haya cambiado al copiarla.</li>
+            <li data-i18n="s2a">Que la red seleccionada coincida con la red de la dirección receptora.</li>
+            <li data-i18n="s2b">Que el activo sea compatible con esa red.</li>
+            <li data-i18n="s2c">Que tengas saldo suficiente para el importe y la comisión de red.</li>
+            <li data-i18n="s2d">Que la dirección esté completa y no haya cambiado al copiarla.</li>
           </ul>
-          <p class="warning">
-            Enviar un activo por una red equivocada puede causar la pérdida
-            irreversible de los fondos.
-          </p>
+          <p class="warning" data-i18n="s2Warning">Enviar un activo por una red equivocada puede causar la pérdida irreversible de los fondos.</p>
         </section>
 
         <section class="section" id="recibir">
-          <h2>3. Recibir activos</h2>
+          <h2 data-i18n="s3Title">3. Recibir activos</h2>
           <ol>
-            <li>Abre la opción para recibir o consultar tu dirección en la app.</li>
-            <li>Selecciona el activo y la red correctos.</li>
-            <li>Copia la dirección o comparte el código QR, si está disponible.</li>
-            <li>Pide al remitente que verifique la red antes de enviar.</li>
-            <li>Espera las confirmaciones necesarias en la blockchain.</li>
+            <li data-i18n="s3a">Abre la opción para recibir o consultar tu dirección en la app.</li>
+            <li data-i18n="s3b">Selecciona el activo y la red correctos.</li>
+            <li data-i18n="s3c">Copia la dirección o comparte el código QR, si está disponible.</li>
+            <li data-i18n="s3d">Pide al remitente que verifique la red antes de enviar.</li>
+            <li data-i18n="s3e">Espera las confirmaciones necesarias en la blockchain.</li>
           </ol>
-          <p>
-            No compartas frases de recuperación, claves privadas ni códigos
-            de acceso para recibir fondos. Para una primera transferencia,
-            considera probar con una cantidad pequeña.
-          </p>
+          <p data-i18n="s3Note">No compartas frases de recuperación, claves privadas ni códigos de acceso para recibir fondos. Para una primera transferencia, considera probar con una cantidad pequeña.</p>
         </section>
 
         <section class="section" id="enviar">
-          <h2>4. Enviar activos</h2>
+          <h2 data-i18n="s4Title">4. Enviar activos</h2>
           <ol>
-            <li>Abre la función de envío de criptoactivos.</li>
-            <li>Elige la moneda y la red que vas a usar.</li>
-            <li>Introduce o pega la dirección de destino y comprueba sus caracteres.</li>
-            <li>Especifica el importe y revisa la comisión que muestra la app.</li>
-            <li>Lee el resumen completo antes de autorizar la operación.</li>
-            <li>Guarda el identificador de transacción si necesitas consultar su estado.</li>
+            <li data-i18n="s4a">Abre la función de envío de criptoactivos.</li>
+            <li data-i18n="s4b">Elige la moneda y la red que vas a usar.</li>
+            <li data-i18n="s4c">Introduce o pega la dirección de destino y comprueba sus caracteres.</li>
+            <li data-i18n="s4d">Especifica el importe y revisa la comisión que muestra la app.</li>
+            <li data-i18n="s4e">Lee el resumen completo antes de autorizar la operación.</li>
+            <li data-i18n="s4f">Guarda el identificador de transacción si necesitas consultar su estado.</li>
           </ol>
-          <p>
-            Las transacciones confirmadas en una blockchain normalmente no
-            se pueden cancelar desde la app. Si algo no coincide, detente
-            antes de confirmar.
-          </p>
+          <p data-i18n="s4Note">Las transacciones confirmadas en una blockchain normalmente no se pueden cancelar desde la app. Si algo no coincide, detente antes de confirmar.</p>
         </section>
 
         <section class="section" id="nft">
-          <h2>5. NFT y mercados</h2>
-          <p>
-            La aplicación incluye pantallas para consultar colecciones NFT y,
-            según la red y las funciones habilitadas, explorar ventas o subastas.
-            Algunas redes pueden mostrar funciones incompletas o no disponibles.
-          </p>
-          <h3>Antes de comprar, vender o pujar</h3>
+          <h2 data-i18n="s5Title">5. NFT y mercados</h2>
+          <p data-i18n="s5Intro">La aplicación incluye pantallas para consultar colecciones NFT y, según la red y las funciones habilitadas, explorar ventas o subastas. Algunas redes pueden mostrar funciones incompletas o no disponibles.</p>
+          <h3 data-i18n="s5CheckTitle">Antes de comprar, vender o pujar</h3>
           <ul>
-            <li>Verifica la red, el contrato y el identificador del NFT.</li>
-            <li>Revisa el precio, la moneda de pago y las comisiones.</li>
-            <li>Comprueba qué permisos estás aprobando en tu billetera.</li>
-            <li>Confirma las condiciones y el estado de la operación en la app y en la blockchain.</li>
+            <li data-i18n="s5a">Verifica la red, el contrato y el identificador del NFT.</li>
+            <li data-i18n="s5b">Revisa el precio, la moneda de pago y las comisiones.</li>
+            <li data-i18n="s5c">Comprueba qué permisos estás aprobando en tu billetera.</li>
+            <li data-i18n="s5d">Confirma las condiciones y el estado de la operación en la app y en la blockchain.</li>
           </ul>
-          <p class="warning">
-            Una imagen o nombre parecido no demuestra que un NFT sea auténtico.
-            Verifica la colección mediante fuentes confiables.
-          </p>
+          <p class="warning" data-i18n="s5Warning">Una imagen o nombre parecido no demuestra que un NFT sea auténtico. Verifica la colección mediante fuentes confiables.</p>
         </section>
 
         <section class="section" id="staking">
-          <h2>6. Staking</h2>
-          <p>
-            Si la función está habilitada, la pantalla de staking puede permitir
-            consultar opciones relacionadas con la participación de activos.
-            Lee las condiciones que aparezcan antes de continuar.
-          </p>
+          <h2 data-i18n="s6Title">6. Staking</h2>
+          <p data-i18n="s6Intro">Si la función está habilitada, la pantalla de staking puede permitir consultar opciones relacionadas con la participación de activos. Lee las condiciones que aparezcan antes de continuar.</p>
           <ul>
-            <li>Comprueba el activo y la red admitidos.</li>
-            <li>Revisa periodos de bloqueo, límites y posibles comisiones.</li>
-            <li>Entiende cómo y cuándo se puede retirar el activo.</li>
-            <li>No consideres las recompensas como garantizadas.</li>
+            <li data-i18n="s6a">Comprueba el activo y la red admitidos.</li>
+            <li data-i18n="s6b">Revisa periodos de bloqueo, límites y posibles comisiones.</li>
+            <li data-i18n="s6c">Entiende cómo y cuándo se puede retirar el activo.</li>
+            <li data-i18n="s6d">No consideres las recompensas como garantizadas.</li>
           </ul>
         </section>
 
         <section class="section" id="juegos">
-          <h2>7. Juegos y recompensas</h2>
-          <p>
-            BANK2.0 incluye una zona de juegos y actividades. La disponibilidad
-            de partidas, funciones multijugador y recompensas puede depender
-            de la versión, la conexión y los servicios configurados.
-          </p>
-          <p>
-            Algunos juegos incluidos en el proyecto son ajedrez, Tetris,
-            tres en raya, parchís, memoria y otros minijuegos. Consulta las
-            reglas mostradas dentro de cada juego.
-          </p>
-          <p class="warning">
-            No des por hecho que una puntuación implica un pago. Comprueba en
-            la app las reglas vigentes y el estado de cualquier recompensa.
-          </p>
+          <h2 data-i18n="s7Title">7. Juegos y recompensas</h2>
+          <p data-i18n="s7Intro">BANK2.0 incluye una zona de juegos y actividades. La disponibilidad de partidas, funciones multijugador y recompensas puede depender de la versión, la conexión y los servicios configurados.</p>
+          <p data-i18n="s7Games">Algunos juegos incluidos en el proyecto son ajedrez, Tetris, tres en raya, parchís, memoria y otros minijuegos. Consulta las reglas mostradas dentro de cada juego.</p>
+          <p class="warning" data-i18n="s7Warning">No des por hecho que una puntuación implica un pago. Comprueba en la app las reglas vigentes y el estado de cualquier recompensa.</p>
         </section>
 
         <section class="section" id="alertas">
-          <h2>8. Alertas y mensajes</h2>
-          <p>
-            La app puede ofrecer un centro de mensajes y notificaciones para
-            eventos relacionados con la cuenta o sus funciones. En Android,
-            revisa también los permisos de notificación del sistema.
-          </p>
+          <h2 data-i18n="s8Title">8. Alertas y mensajes</h2>
+          <p data-i18n="s8Intro">La app puede ofrecer un centro de mensajes y notificaciones para eventos relacionados con la cuenta o sus funciones. En Android, revisa también los permisos de notificación del sistema.</p>
           <ul>
-            <li>Abre la notificación desde BANK2.0 para revisar su contexto.</li>
-            <li>No pulses enlaces inesperados que soliciten claves o frases de recuperación.</li>
-            <li>Las alertas pueden retrasarse o no llegar si se desactivan los permisos o la conexión.</li>
+            <li data-i18n="s8a">Abre la notificación desde BANK2.0 para revisar su contexto.</li>
+            <li data-i18n="s8b">No pulses enlaces inesperados que soliciten claves o frases de recuperación.</li>
+            <li data-i18n="s8c">Las alertas pueden retrasarse o no llegar si se desactivan los permisos o la conexión.</li>
           </ul>
         </section>
 
         <section class="section" id="contactos">
-          <h2>9. Contactos</h2>
-          <p>
-            Si usas la agenda de contactos de la app, verifica cuidadosamente
-            cada dirección guardada antes de enviar fondos. Un nombre de
-            contacto no garantiza que la dirección siga siendo correcta.
-          </p>
-          <p>
-            Comparte datos de contacto solo con permiso de la otra persona y
-            revisa los permisos de Android que hayas concedido a la aplicación.
-          </p>
+          <h2 data-i18n="s9Title">9. Contactos</h2>
+          <p data-i18n="s9Intro">Si usas la agenda de contactos de la app, verifica cuidadosamente cada dirección guardada antes de enviar fondos. Un nombre de contacto no garantiza que la dirección siga siendo correcta.</p>
+          <p data-i18n="s9Note">Comparte datos de contacto solo con permiso de la otra persona y revisa los permisos de Android que hayas concedido a la aplicación.</p>
         </section>
 
         <section class="section" id="seguridad">
-          <h2>10. Seguridad y buenas prácticas</h2>
+          <h2 data-i18n="s10Title">10. Seguridad y buenas prácticas</h2>
           <div class="grid">
             <article class="card">
-              <h3>Protege tus credenciales</h3>
-              <p>No compartas tu PIN, frase de recuperación ni claves privadas. El equipo de soporte nunca debería pedirte esos datos.</p>
+              <h3 data-i18n="s10Card1Title">Protege tus credenciales</h3>
+              <p data-i18n="s10Card1">No compartas tu PIN, frase de recuperación ni claves privadas. El equipo de soporte nunca debería pedirte esos datos.</p>
             </article>
             <article class="card">
-              <h3>Protege tu dispositivo</h3>
-              <p>Usa bloqueo de pantalla, instala actualizaciones y evita operar desde dispositivos compartidos o comprometidos.</p>
+              <h3 data-i18n="s10Card2Title">Protege tu dispositivo</h3>
+              <p data-i18n="s10Card2">Usa bloqueo de pantalla, instala actualizaciones y evita operar desde dispositivos compartidos o comprometidos.</p>
             </article>
             <article class="card">
-              <h3>Comprueba cada operación</h3>
-              <p>Verifica dirección, red, importe, comisión y permisos antes de confirmar.</p>
+              <h3 data-i18n="s10Card3Title">Comprueba cada operación</h3>
+              <p data-i18n="s10Card3">Verifica dirección, red, importe, comisión y permisos antes de confirmar.</p>
             </article>
             <article class="card">
-              <h3>Desconfía de la urgencia</h3>
-              <p>Ignora mensajes que prometan beneficios seguros o te presionen para transferir activos rápidamente.</p>
+              <h3 data-i18n="s10Card4Title">Desconfía de la urgencia</h3>
+              <p data-i18n="s10Card4">Ignora mensajes que prometan beneficios seguros o te presionen para transferir activos rápidamente.</p>
             </article>
           </div>
-          <p class="warning">
-            Si la aplicación te muestra una frase de recuperación, guárdala
-            fuera de línea en un lugar privado. Cualquiera que la obtenga
-            podría controlar los fondos asociados.
-          </p>
+          <p class="warning" data-i18n="s10Warning">Si la aplicación te muestra una frase de recuperación, guárdala fuera de línea en un lugar privado. Cualquiera que la obtenga podría controlar los fondos asociados.</p>
         </section>
 
         <section class="section" id="ayuda">
-          <h2>11. Ayuda y problemas frecuentes</h2>
+          <h2 data-i18n="s11Title">11. Ayuda y problemas frecuentes</h2>
           <details>
-            <summary>No veo el saldo esperado</summary>
-            <p>Comprueba la red y la dirección seleccionadas, la conexión a Internet y el estado de confirmación de la transacción. Los datos pueden tardar en actualizarse.</p>
+            <summary data-i18n="faq1Q">No veo el saldo esperado</summary>
+            <p data-i18n="faq1A">Comprueba la red y la dirección seleccionadas, la conexión a Internet y el estado de confirmación de la transacción. Los datos pueden tardar en actualizarse.</p>
           </details>
           <details>
-            <summary>La transacción sigue pendiente</summary>
-            <p>Consulta el identificador de la transacción en un explorador confiable para esa red. El tiempo de confirmación depende de la blockchain y de la comisión pagada.</p>
+            <summary data-i18n="faq2Q">La transacción sigue pendiente</summary>
+            <p data-i18n="faq2A">Consulta el identificador de la transacción en un explorador confiable para esa red. El tiempo de confirmación depende de la blockchain y de la comisión pagada.</p>
           </details>
           <details>
-            <summary>No puedo usar una función</summary>
-            <p>Actualiza la app desde una fuente oficial, comprueba la conexión y revisa si la función está disponible para tu red y versión.</p>
+            <summary data-i18n="faq3Q">No puedo usar una función</summary>
+            <p data-i18n="faq3A">Actualiza la app desde una fuente oficial, comprueba la conexión y revisa si la función está disponible para tu red y versión.</p>
           </details>
           <details>
-            <summary>Creo que envié fondos a una dirección equivocada</summary>
-            <p>Conserva el identificador de transacción y contacta con el destinatario o con el soporte oficial si existe. Las transferencias confirmadas generalmente no se pueden revertir.</p>
+            <summary data-i18n="faq4Q">Creo que envié fondos a una dirección equivocada</summary>
+            <p data-i18n="faq4A">Conserva el identificador de transacción y contacta con el destinatario o con el soporte oficial si existe. Las transferencias confirmadas generalmente no se pueden revertir.</p>
           </details>
-          <h3>Al solicitar ayuda</h3>
-          <p>
-            Indica la versión de la app, el dispositivo, la red y una descripción
-            del problema. No publiques frases de recuperación, claves privadas,
-            PIN, códigos de autenticación ni información personal sensible.
-          </p>
+          <h3 data-i18n="s11ContactTitle">Al solicitar ayuda</h3>
+          <p data-i18n="s11Contact">Indica la versión de la app, el dispositivo, la red y una descripción del problema. No publiques frases de recuperación, claves privadas, PIN, códigos de autenticación ni información personal sensible.</p>
         </section>
 
         <section class="section" id="glosario">
-          <h2>12. Glosario breve</h2>
+          <h2 data-i18n="s12Title">12. Glosario breve</h2>
           <div class="grid">
             <article class="card">
-              <h3>Blockchain</h3>
-              <p>Red que registra transacciones y otros datos de forma distribuida.</p>
+              <h3 data-i18n="g1Title">Blockchain</h3>
+              <p data-i18n="g1Text">Red que registra transacciones y otros datos de forma distribuida.</p>
             </article>
             <article class="card">
-              <h3>Dirección</h3>
-              <p>Identificador público que se utiliza para recibir activos en una red concreta.</p>
+              <h3 data-i18n="g2Title">Dirección</h3>
+              <p data-i18n="g2Text">Identificador público que se utiliza para recibir activos en una red concreta.</p>
             </article>
             <article class="card">
-              <h3>Comisión de red</h3>
-              <p>Coste que puede requerir una blockchain para procesar una transacción.</p>
+              <h3 data-i18n="g3Title">Comisión de red</h3>
+              <p data-i18n="g3Text">Coste que puede requerir una blockchain para procesar una transacción.</p>
             </article>
             <article class="card">
-              <h3>Frase de recuperación</h3>
-              <p>Conjunto secreto de palabras que puede permitir recuperar el acceso a una billetera.</p>
+              <h3 data-i18n="g4Title">Frase de recuperación</h3>
+              <p data-i18n="g4Text">Conjunto secreto de palabras que puede permitir recuperar el acceso a una billetera.</p>
             </article>
             <article class="card">
-              <h3>NFT</h3>
-              <p>Activo digital registrado en una blockchain con identificador propio.</p>
+              <h3 data-i18n="g5Title">NFT</h3>
+              <p data-i18n="g5Text">Activo digital registrado en una blockchain con identificador propio.</p>
             </article>
             <article class="card">
-              <h3>Staking</h3>
-              <p>Participación de activos en ciertos mecanismos de una red o servicio, sujeta a sus condiciones y riesgos.</p>
+              <h3 data-i18n="g6Title">Staking</h3>
+              <p data-i18n="g6Text">Participación de activos en ciertos mecanismos de una red o servicio, sujeta a sus condiciones y riesgos.</p>
             </article>
           </div>
         </section>
 
         <section class="section" id="version">
-          <h2>Acerca de este manual</h2>
+          <h2 data-i18n="aboutTitle">Acerca de este manual</h2>
+          <p data-i18n="aboutText">Este documento es una guía general de BANK2.0. Las pantallas y funciones pueden cambiar con las actualizaciones. Para decisiones sobre fondos, manda siempre la información que muestra la app y la red correspondiente.</p>
           <p>
-            Este documento es una guía general de BANK2.0. Las pantallas y
-            funciones pueden cambiar con las actualizaciones. Para decisiones
-            sobre fondos, manda siempre la información que muestra la app y la
-            red correspondiente.
-          </p>
-          <p>
-            Proyecto:
-            <a href="https://github.com/MaxStudiotoken/Manual_Wallet_BANK2.0">
-              Manual_Wallet_BANK2.0 en GitHub
-            </a>
+            <span data-i18n="projectLabel">Proyecto:</span>
+            <a href="https://github.com/MaxStudiotoken/Manual_Wallet_BANK2.0"
+               data-i18n="projectLink">Manual_Wallet_BANK2.0 en GitHub</a>
           </p>
         </section>
       </main>
@@ -603,9 +680,1315 @@
   </div>
 
   <footer class="footer">
-    <div class="container">
+    <div class="container" data-i18n="footer">
       BANK2.0 · Manual de usuario · Usa criptoactivos con cuidado y verifica cada operación.
     </div>
   </footer>
+
+  <script>
+    const translations = {
+      es: {
+        language: "Idioma",
+        repo: "Repositorio ↗",
+        downloadPdf: "Descargar PDF",
+        eyebrow: "Guía de usuario",
+        heroTitle: "Tu guía para usar <span>BANK2.0</span>",
+        heroText: "Aprende a orientarte por la aplicación, preparar tu billetera, recibir y enviar activos, explorar las herramientas disponibles y cuidar tus credenciales.",
+        start: "Empezar",
+        securityButton: "Leer consejos de seguridad",
+        noticeTitle: "Antes de empezar:",
+        noticeText: "BANK2.0 permite interactuar con criptoactivos y servicios de terceros. Las redes, comisiones, saldos, confirmaciones y disponibilidad dependen de cada blockchain y de la configuración vigente de la aplicación. Revisa cada operación antes de confirmarla.",
+        tocAria: "Contenido del manual",
+        toc: "En esta guía",
+        navGettingStarted: "Primeros pasos",
+        navWallet: "Billetera y redes",
+        navReceive: "Recibir activos",
+        navSend: "Enviar activos",
+        navNft: "NFT y mercados",
+        navStaking: "Staking",
+        navGames: "Juegos y recompensas",
+        navAlerts: "Alertas y mensajes",
+        navContacts: "Contactos",
+        navSecurity: "Seguridad",
+        navHelp: "Ayuda y problemas",
+        navGlossary: "Glosario",
+        s1Title: "1. Primeros pasos",
+        s1a: "Instala BANK2.0 desde una fuente oficial y comprueba el nombre del desarrollador.",
+        s1b: "Abre la aplicación y sigue las instrucciones que aparezcan en pantalla.",
+        s1c: "Configura el bloqueo o PIN si la app ofrece esa opción.",
+        s1d: "Lee con calma cualquier aviso sobre creación, importación o recuperación de billetera.",
+        s1e: "Antes de operar, identifica la red y el activo que vas a utilizar.",
+        s1Note: "Los nombres exactos de botones pueden cambiar entre versiones. Sigue siempre los avisos que muestre la versión instalada.",
+        s2Title: "2. Billetera y redes",
+        s2Intro: "BANK2.0 está diseñada como una billetera de criptoactivos con funciones para distintas redes. La disponibilidad de cada activo depende de la versión y configuración de la aplicación.",
+        s2CheckTitle: "Comprueba siempre estos datos",
+        s2a: "Que la red seleccionada coincida con la red de la dirección receptora.",
+        s2b: "Que el activo sea compatible con esa red.",
+        s2c: "Que tengas saldo suficiente para el importe y la comisión de red.",
+        s2d: "Que la dirección esté completa y no haya cambiado al copiarla.",
+        s2Warning: "Enviar un activo por una red equivocada puede causar la pérdida irreversible de los fondos.",
+        s3Title: "3. Recibir activos",
+        s3a: "Abre la opción para recibir o consultar tu dirección en la app.",
+        s3b: "Selecciona el activo y la red correctos.",
+        s3c: "Copia la dirección o comparte el código QR, si está disponible.",
+        s3d: "Pide al remitente que verifique la red antes de enviar.",
+        s3e: "Espera las confirmaciones necesarias en la blockchain.",
+        s3Note: "No compartas frases de recuperación, claves privadas ni códigos de acceso para recibir fondos. Para una primera transferencia, considera probar con una cantidad pequeña.",
+        s4Title: "4. Enviar activos",
+        s4a: "Abre la función de envío de criptoactivos.",
+        s4b: "Elige la moneda y la red que vas a usar.",
+        s4c: "Introduce o pega la dirección de destino y comprueba sus caracteres.",
+        s4d: "Especifica el importe y revisa la comisión que muestra la app.",
+        s4e: "Lee el resumen completo antes de autorizar la operación.",
+        s4f: "Guarda el identificador de transacción si necesitas consultar su estado.",
+        s4Note: "Las transacciones confirmadas en una blockchain normalmente no se pueden cancelar desde la app. Si algo no coincide, detente antes de confirmar.",
+        s5Title: "5. NFT y mercados",
+        s5Intro: "La aplicación incluye pantallas para consultar colecciones NFT y, según la red y las funciones habilitadas, explorar ventas o subastas. Algunas redes pueden mostrar funciones incompletas o no disponibles.",
+        s5CheckTitle: "Antes de comprar, vender o pujar",
+        s5a: "Verifica la red, el contrato y el identificador del NFT.",
+        s5b: "Revisa el precio, la moneda de pago y las comisiones.",
+        s5c: "Comprueba qué permisos estás aprobando en tu billetera.",
+        s5d: "Confirma las condiciones y el estado de la operación en la app y en la blockchain.",
+        s5Warning: "Una imagen o nombre parecido no demuestra que un NFT sea auténtico. Verifica la colección mediante fuentes confiables.",
+        s6Title: "6. Staking",
+        s6Intro: "Si la función está habilitada, la pantalla de staking puede permitir consultar opciones relacionadas con la participación de activos. Lee las condiciones que aparezcan antes de continuar.",
+        s6a: "Comprueba el activo y la red admitidos.",
+        s6b: "Revisa periodos de bloqueo, límites y posibles comisiones.",
+        s6c: "Entiende cómo y cuándo se puede retirar el activo.",
+        s6d: "No consideres las recompensas como garantizadas.",
+        s7Title: "7. Juegos y recompensas",
+        s7Intro: "BANK2.0 incluye una zona de juegos y actividades. La disponibilidad de partidas, funciones multijugador y recompensas puede depender de la versión, la conexión y los servicios configurados.",
+        s7Games: "Algunos juegos incluidos en el proyecto son ajedrez, Tetris, tres en raya, parchís, memoria y otros minijuegos. Consulta las reglas mostradas dentro de cada juego.",
+        s7Warning: "No des por hecho que una puntuación implica un pago. Comprueba en la app las reglas vigentes y el estado de cualquier recompensa.",
+        s8Title: "8. Alertas y mensajes",
+        s8Intro: "La app puede ofrecer un centro de mensajes y notificaciones para eventos relacionados con la cuenta o sus funciones. En Android, revisa también los permisos de notificación del sistema.",
+        s8a: "Abre la notificación desde BANK2.0 para revisar su contexto.",
+        s8b: "No pulses enlaces inesperados que soliciten claves o frases de recuperación.",
+        s8c: "Las alertas pueden retrasarse o no llegar si se desactivan los permisos o la conexión.",
+        s9Title: "9. Contactos",
+        s9Intro: "Si usas la agenda de contactos de la app, verifica cuidadosamente cada dirección guardada antes de enviar fondos. Un nombre de contacto no garantiza que la dirección siga siendo correcta.",
+        s9Note: "Comparte datos de contacto solo con permiso de la otra persona y revisa los permisos de Android que hayas concedido a la aplicación.",
+        s10Title: "10. Seguridad y buenas prácticas",
+        s10Card1Title: "Protege tus credenciales",
+        s10Card1: "No compartas tu PIN, frase de recuperación ni claves privadas. El equipo de soporte nunca debería pedirte esos datos.",
+        s10Card2Title: "Protege tu dispositivo",
+        s10Card2: "Usa bloqueo de pantalla, instala actualizaciones y evita operar desde dispositivos compartidos o comprometidos.",
+        s10Card3Title: "Comprueba cada operación",
+        s10Card3: "Verifica dirección, red, importe, comisión y permisos antes de confirmar.",
+        s10Card4Title: "Desconfía de la urgencia",
+        s10Card4: "Ignora mensajes que prometan beneficios seguros o te presionen para transferir activos rápidamente.",
+        s10Warning: "Si la aplicación te muestra una frase de recuperación, guárdala fuera de línea en un lugar privado. Cualquiera que la obtenga podría controlar los fondos asociados.",
+        s11Title: "11. Ayuda y problemas frecuentes",
+        faq1Q: "No veo el saldo esperado",
+        faq1A: "Comprueba la red y la dirección seleccionadas, la conexión a Internet y el estado de confirmación de la transacción. Los datos pueden tardar en actualizarse.",
+        faq2Q: "La transacción sigue pendiente",
+        faq2A: "Consulta el identificador de la transacción en un explorador confiable para esa red. El tiempo de confirmación depende de la blockchain y de la comisión pagada.",
+        faq3Q: "No puedo usar una función",
+        faq3A: "Actualiza la app desde una fuente oficial, comprueba la conexión y revisa si la función está disponible para tu red y versión.",
+        faq4Q: "Creo que envié fondos a una dirección equivocada",
+        faq4A: "Conserva el identificador de transacción y contacta con el destinatario o con el soporte oficial si existe. Las transferencias confirmadas generalmente no se pueden revertir.",
+        s11ContactTitle: "Al solicitar ayuda",
+        s11Contact: "Indica la versión de la app, el dispositivo, la red y una descripción del problema. No publiques frases de recuperación, claves privadas, PIN, códigos de autenticación ni información personal sensible.",
+        s12Title: "12. Glosario breve",
+        g1Title: "Blockchain",
+        g1Text: "Red que registra transacciones y otros datos de forma distribuida.",
+        g2Title: "Dirección",
+        g2Text: "Identificador público que se utiliza para recibir activos en una red concreta.",
+        g3Title: "Comisión de red",
+        g3Text: "Coste que puede requerir una blockchain para procesar una transacción.",
+        g4Title: "Frase de recuperación",
+        g4Text: "Conjunto secreto de palabras que puede permitir recuperar el acceso a una billetera.",
+        g5Title: "NFT",
+        g5Text: "Activo digital registrado en una blockchain con identificador propio.",
+        g6Title: "Staking",
+        g6Text: "Participación de activos en ciertos mecanismos de una red o servicio, sujeta a sus condiciones y riesgos.",
+        aboutTitle: "Acerca de este manual",
+        aboutText: "Este documento es una guía general de BANK2.0. Las pantallas y funciones pueden cambiar con las actualizaciones. Para decisiones sobre fondos, manda siempre la información que muestra la app y la red correspondiente.",
+        projectLabel: "Proyecto:",
+        projectLink: "Manual_Wallet_BANK2.0 en GitHub",
+        footer: "BANK2.0 · Manual de usuario · Usa criptoactivos con cuidado y verifica cada operación."
+      },
+
+      en: {
+        language: "Language",
+        repo: "Repository ↗",
+        downloadPdf: "Download PDF",
+        eyebrow: "User guide",
+        heroTitle: "Your guide to using <span>BANK2.0</span>",
+        heroText: "Learn your way around the app, set up your wallet, receive and send assets, explore available tools, and protect your credentials.",
+        start: "Get started",
+        securityButton: "Read security tips",
+        noticeTitle: "Before you begin:",
+        noticeText: "BANK2.0 lets you interact with crypto assets and third-party services. Networks, fees, balances, confirmations, and availability depend on each blockchain and the app's current configuration. Review every operation before confirming it.",
+        tocAria: "Manual contents",
+        toc: "In this guide",
+        navGettingStarted: "Getting started",
+        navWallet: "Wallet and networks",
+        navReceive: "Receiving assets",
+        navSend: "Sending assets",
+        navNft: "NFTs and markets",
+        navStaking: "Staking",
+        navGames: "Games and rewards",
+        navAlerts: "Alerts and messages",
+        navContacts: "Contacts",
+        navSecurity: "Security",
+        navHelp: "Help and issues",
+        navGlossary: "Glossary",
+        s1Title: "1. Getting started",
+        s1a: "Install BANK2.0 from an official source and check the developer name.",
+        s1b: "Open the app and follow the instructions shown on screen.",
+        s1c: "Set up a screen lock or PIN if the app offers that option.",
+        s1d: "Carefully read any notice about creating, importing, or recovering a wallet.",
+        s1e: "Before making a transaction, identify the network and asset you plan to use.",
+        s1Note: "Button names may differ between versions. Always follow the notices shown in your installed version.",
+        s2Title: "2. Wallet and networks",
+        s2Intro: "BANK2.0 is designed as a crypto wallet with features for multiple networks. Asset availability depends on the app version and configuration.",
+        s2CheckTitle: "Always check these details",
+        s2a: "Make sure the selected network matches the receiving address's network.",
+        s2b: "Make sure the asset is supported on that network.",
+        s2c: "Make sure you have enough balance for the amount and network fee.",
+        s2d: "Make sure the address is complete and has not changed when copied.",
+        s2Warning: "Sending an asset over the wrong network may result in irreversible loss of funds.",
+        s3Title: "3. Receiving assets",
+        s3a: "Open the option to receive assets or view your address in the app.",
+        s3b: "Select the correct asset and network.",
+        s3c: "Copy the address or share the QR code, if available.",
+        s3d: "Ask the sender to verify the network before sending.",
+        s3e: "Wait for the required blockchain confirmations.",
+        s3Note: "Never share recovery phrases, private keys, or access codes to receive funds. For a first transfer, consider testing with a small amount.",
+        s4Title: "4. Sending assets",
+        s4a: "Open the crypto send feature.",
+        s4b: "Choose the currency and network you want to use.",
+        s4c: "Enter or paste the destination address and check its characters.",
+        s4d: "Enter the amount and review the fee shown by the app.",
+        s4e: "Read the full summary before authorizing the transaction.",
+        s4f: "Save the transaction ID if you need to check its status.",
+        s4Note: "Transactions confirmed on a blockchain usually cannot be cancelled from the app. If something does not match, stop before confirming.",
+        s5Title: "5. NFTs and markets",
+        s5Intro: "The app includes screens for viewing NFT collections and, depending on the network and enabled features, exploring sales or auctions. Some networks may have incomplete or unavailable features.",
+        s5CheckTitle: "Before buying, selling, or bidding",
+        s5a: "Verify the network, contract, and NFT identifier.",
+        s5b: "Review the price, payment currency, and fees.",
+        s5c: "Check which permissions you are approving in your wallet.",
+        s5d: "Confirm the terms and operation status in the app and on the blockchain.",
+        s5Warning: "A similar image or name does not prove that an NFT is authentic. Verify the collection through trusted sources.",
+        s6Title: "6. Staking",
+        s6Intro: "If enabled, the staking screen may show options for participating with assets. Read the conditions shown before continuing.",
+        s6a: "Check the supported asset and network.",
+        s6b: "Review lock-up periods, limits, and possible fees.",
+        s6c: "Understand how and when the asset can be withdrawn.",
+        s6d: "Do not treat rewards as guaranteed.",
+        s7Title: "7. Games and rewards",
+        s7Intro: "BANK2.0 includes a games and activities area. Game availability, multiplayer features, and rewards may depend on the version, connection, and configured services.",
+        s7Games: "Some games in the project include chess, Tetris, tic-tac-toe, Parcheesi, memory, and other mini-games. Check the rules shown inside each game.",
+        s7Warning: "Do not assume that a score means a payment. Check the current rules and the status of any reward in the app.",
+        s8Title: "8. Alerts and messages",
+        s8Intro: "The app may provide a message centre and notifications for account-related events or features. On Android, also check the system notification permissions.",
+        s8a: "Open the notification from BANK2.0 to review its context.",
+        s8b: "Do not follow unexpected links asking for keys or recovery phrases.",
+        s8c: "Alerts may be delayed or not arrive if permissions or connectivity are disabled.",
+        s9Title: "9. Contacts",
+        s9Intro: "If you use the app's contact list, carefully verify every saved address before sending funds. A contact name does not guarantee that the address is still correct.",
+        s9Note: "Share contact details only with the other person's permission, and review the Android permissions granted to the app.",
+        s10Title: "10. Security and good practices",
+        s10Card1Title: "Protect your credentials",
+        s10Card1: "Do not share your PIN, recovery phrase, or private keys. Support should never ask you for these details.",
+        s10Card2Title: "Protect your device",
+        s10Card2: "Use a screen lock, install updates, and avoid using the app on shared or compromised devices.",
+        s10Card3Title: "Check every transaction",
+        s10Card3: "Verify the address, network, amount, fee, and permissions before confirming.",
+        s10Card4Title: "Be wary of urgency",
+        s10Card4: "Ignore messages promising guaranteed benefits or pressuring you to transfer assets quickly.",
+        s10Warning: "If the app shows you a recovery phrase, keep it offline in a private place. Anyone who obtains it may control the associated funds.",
+        s11Title: "11. Help and common issues",
+        faq1Q: "I cannot see the expected balance",
+        faq1A: "Check the selected network and address, your internet connection, and the transaction confirmation status. Data may take time to update.",
+        faq2Q: "The transaction is still pending",
+        faq2A: "Look up the transaction ID using a trusted explorer for that network. Confirmation time depends on the blockchain and fee paid.",
+        faq3Q: "I cannot use a feature",
+        faq3A: "Update the app from an official source, check your connection, and see whether the feature is available for your network and version.",
+        faq4Q: "I think I sent funds to the wrong address",
+        faq4A: "Keep the transaction ID and contact the recipient or official support, if available. Confirmed transfers generally cannot be reversed.",
+        s11ContactTitle: "When asking for help",
+        s11Contact: "Provide the app version, device, network, and a description of the issue. Do not post recovery phrases, private keys, PINs, authentication codes, or sensitive personal information.",
+        s12Title: "12. Short glossary",
+        g1Title: "Blockchain",
+        g1Text: "A network that records transactions and other data in a distributed way.",
+        g2Title: "Address",
+        g2Text: "A public identifier used to receive assets on a specific network.",
+        g3Title: "Network fee",
+        g3Text: "A cost a blockchain may require to process a transaction.",
+        g4Title: "Recovery phrase",
+        g4Text: "A secret set of words that may restore access to a wallet.",
+        g5Title: "NFT",
+        g5Text: "A digital asset recorded on a blockchain with its own identifier.",
+        g6Title: "Staking",
+        g6Text: "Taking part in certain network or service mechanisms with assets, subject to their terms and risks.",
+        aboutTitle: "About this manual",
+        aboutText: "This document is a general BANK2.0 guide. Screens and features may change with updates. For decisions involving funds, always rely on the information shown by the app and the relevant network.",
+        projectLabel: "Project:",
+        projectLink: "Manual_Wallet_BANK2.0 on GitHub",
+        footer: "BANK2.0 · User guide · Use crypto assets carefully and verify every transaction."
+      },
+
+      fr: {
+        language: "Langue",
+        repo: "Dépôt ↗",
+        downloadPdf: "Télécharger le PDF",
+        eyebrow: "Guide utilisateur",
+        heroTitle: "Votre guide pour utiliser <span>BANK2.0</span>",
+        heroText: "Découvrez l’application, configurez votre portefeuille, recevez et envoyez des actifs, explorez les outils disponibles et protégez vos identifiants.",
+        start: "Commencer",
+        securityButton: "Lire les conseils de sécurité",
+        noticeTitle: "Avant de commencer :",
+        noticeText: "BANK2.0 permet d’interagir avec des cryptoactifs et des services tiers. Les réseaux, frais, soldes, confirmations et disponibilités dépendent de chaque blockchain et de la configuration actuelle de l’application. Vérifiez chaque opération avant de la confirmer.",
+        tocAria: "Sommaire du manuel",
+        toc: "Dans ce guide",
+        navGettingStarted: "Premiers pas",
+        navWallet: "Portefeuille et réseaux",
+        navReceive: "Recevoir des actifs",
+        navSend: "Envoyer des actifs",
+        navNft: "NFT et marchés",
+        navStaking: "Staking",
+        navGames: "Jeux et récompenses",
+        navAlerts: "Alertes et messages",
+        navContacts: "Contacts",
+        navSecurity: "Sécurité",
+        navHelp: "Aide et problèmes",
+        navGlossary: "Glossaire",
+        s1Title: "1. Premiers pas",
+        s1a: "Installez BANK2.0 depuis une source officielle et vérifiez le nom du développeur.",
+        s1b: "Ouvrez l’application et suivez les instructions affichées.",
+        s1c: "Configurez le verrouillage ou un code PIN si l’application propose cette option.",
+        s1d: "Lisez attentivement les avis concernant la création, l’importation ou la récupération d’un portefeuille.",
+        s1e: "Avant toute opération, identifiez le réseau et l’actif que vous allez utiliser.",
+        s1Note: "Le nom exact des boutons peut varier selon les versions. Suivez toujours les avis affichés par votre version installée.",
+        s2Title: "2. Portefeuille et réseaux",
+        s2Intro: "BANK2.0 est conçu comme un portefeuille crypto doté de fonctions pour plusieurs réseaux. La disponibilité des actifs dépend de la version et de la configuration de l’application.",
+        s2CheckTitle: "Vérifiez toujours les éléments suivants",
+        s2a: "Le réseau sélectionné doit correspondre à celui de l’adresse destinataire.",
+        s2b: "L’actif doit être pris en charge sur ce réseau.",
+        s2c: "Votre solde doit couvrir le montant et les frais du réseau.",
+        s2d: "L’adresse doit être complète et ne pas avoir été modifiée lors de la copie.",
+        s2Warning: "Envoyer un actif sur le mauvais réseau peut entraîner une perte irréversible des fonds.",
+        s3Title: "3. Recevoir des actifs",
+        s3a: "Ouvrez l’option de réception ou d’affichage de votre adresse dans l’application.",
+        s3b: "Sélectionnez le bon actif et le bon réseau.",
+        s3c: "Copiez l’adresse ou partagez le QR code, s’il est disponible.",
+        s3d: "Demandez à l’expéditeur de vérifier le réseau avant l’envoi.",
+        s3e: "Attendez les confirmations nécessaires sur la blockchain.",
+        s3Note: "Ne partagez jamais votre phrase de récupération, vos clés privées ou vos codes d’accès pour recevoir des fonds. Pour un premier transfert, faites éventuellement un essai avec un petit montant.",
+        s4Title: "4. Envoyer des actifs",
+        s4a: "Ouvrez la fonction d’envoi de cryptoactifs.",
+        s4b: "Choisissez la monnaie et le réseau à utiliser.",
+        s4c: "Saisissez ou collez l’adresse de destination et vérifiez ses caractères.",
+        s4d: "Indiquez le montant et vérifiez les frais affichés par l’application.",
+        s4e: "Lisez le récapitulatif complet avant d’autoriser l’opération.",
+        s4f: "Conservez l’identifiant de transaction pour en vérifier l’état.",
+        s4Note: "Les transactions confirmées sur une blockchain ne peuvent généralement pas être annulées depuis l’application. Si quelque chose ne correspond pas, arrêtez-vous avant de confirmer.",
+        s5Title: "5. NFT et marchés",
+        s5Intro: "L’application propose des écrans pour consulter des collections NFT et, selon le réseau et les fonctions activées, explorer des ventes ou des enchères. Certaines fonctions peuvent être incomplètes ou indisponibles sur certains réseaux.",
+        s5CheckTitle: "Avant d’acheter, de vendre ou d’enchérir",
+        s5a: "Vérifiez le réseau, le contrat et l’identifiant du NFT.",
+        s5b: "Vérifiez le prix, la monnaie de paiement et les frais.",
+        s5c: "Vérifiez les autorisations que vous accordez dans votre portefeuille.",
+        s5d: "Confirmez les conditions et l’état de l’opération dans l’application et sur la blockchain.",
+        s5Warning: "Une image ou un nom similaire ne prouve pas l’authenticité d’un NFT. Vérifiez la collection auprès de sources fiables.",
+        s6Title: "6. Staking",
+        s6Intro: "Si cette fonction est activée, l’écran de staking peut présenter des options de participation avec des actifs. Lisez les conditions affichées avant de continuer.",
+        s6a: "Vérifiez l’actif et le réseau pris en charge.",
+        s6b: "Vérifiez les périodes de blocage, les limites et les frais éventuels.",
+        s6c: "Comprenez comment et quand l’actif peut être retiré.",
+        s6d: "Ne considérez pas les récompenses comme garanties.",
+        s7Title: "7. Jeux et récompenses",
+        s7Intro: "BANK2.0 comprend une section de jeux et d’activités. La disponibilité des parties, des fonctions multijoueurs et des récompenses peut dépendre de la version, de la connexion et des services configurés.",
+        s7Games: "Le projet comprend notamment des jeux d’échecs, Tetris, morpion, parchís, mémoire et d’autres mini-jeux. Consultez les règles affichées dans chaque jeu.",
+        s7Warning: "Ne supposez pas qu’un score entraîne un paiement. Vérifiez les règles en vigueur et l’état des récompenses dans l’application.",
+        s8Title: "8. Alertes et messages",
+        s8Intro: "L’application peut proposer un centre de messages et des notifications concernant le compte ou ses fonctions. Sous Android, vérifiez également les autorisations de notification du système.",
+        s8a: "Ouvrez la notification depuis BANK2.0 pour en examiner le contexte.",
+        s8b: "N’ouvrez pas les liens inattendus qui demandent des clés ou une phrase de récupération.",
+        s8c: "Les alertes peuvent être retardées ou ne pas arriver si les autorisations ou la connexion sont désactivées.",
+        s9Title: "9. Contacts",
+        s9Intro: "Si vous utilisez le carnet de contacts de l’application, vérifiez soigneusement chaque adresse enregistrée avant d’envoyer des fonds. Le nom d’un contact ne garantit pas que son adresse soit toujours correcte.",
+        s9Note: "Ne partagez des coordonnées qu’avec l’accord de la personne concernée et vérifiez les autorisations Android accordées à l’application.",
+        s10Title: "10. Sécurité et bonnes pratiques",
+        s10Card1Title: "Protégez vos identifiants",
+        s10Card1: "Ne partagez pas votre code PIN, votre phrase de récupération ou vos clés privées. Le support ne devrait jamais vous demander ces informations.",
+        s10Card2Title: "Protégez votre appareil",
+        s10Card2: "Utilisez un verrouillage d’écran, installez les mises à jour et évitez d’utiliser l’application sur des appareils partagés ou compromis.",
+        s10Card3Title: "Vérifiez chaque opération",
+        s10Card3: "Vérifiez l’adresse, le réseau, le montant, les frais et les autorisations avant de confirmer.",
+        s10Card4Title: "Méfiez-vous de l’urgence",
+        s10Card4: "Ignorez les messages qui promettent des gains garantis ou vous pressent de transférer rapidement des actifs.",
+        s10Warning: "Si l’application affiche une phrase de récupération, conservez-la hors ligne dans un endroit privé. Toute personne qui l’obtient pourrait contrôler les fonds associés.",
+        s11Title: "11. Aide et problèmes courants",
+        faq1Q: "Je ne vois pas le solde attendu",
+        faq1A: "Vérifiez le réseau et l’adresse sélectionnés, votre connexion Internet et l’état de confirmation de la transaction. La mise à jour des données peut prendre du temps.",
+        faq2Q: "La transaction est toujours en attente",
+        faq2A: "Recherchez l’identifiant de transaction avec un explorateur fiable pour ce réseau. Le délai de confirmation dépend de la blockchain et des frais payés.",
+        faq3Q: "Je ne peux pas utiliser une fonction",
+        faq3A: "Mettez l’application à jour depuis une source officielle, vérifiez votre connexion et la disponibilité de la fonction pour votre réseau et votre version.",
+        faq4Q: "Je crois avoir envoyé des fonds à la mauvaise adresse",
+        faq4A: "Conservez l’identifiant de transaction et contactez le destinataire ou le support officiel, s’il existe. Les transferts confirmés ne peuvent généralement pas être annulés.",
+        s11ContactTitle: "Pour demander de l’aide",
+        s11Contact: "Indiquez la version de l’application, l’appareil, le réseau et une description du problème. Ne publiez pas de phrase de récupération, de clé privée, de code PIN, de code d’authentification ni d’information personnelle sensible.",
+        s12Title: "12. Petit glossaire",
+        g1Title: "Blockchain",
+        g1Text: "Réseau qui enregistre les transactions et d’autres données de manière distribuée.",
+        g2Title: "Adresse",
+        g2Text: "Identifiant public utilisé pour recevoir des actifs sur un réseau donné.",
+        g3Title: "Frais de réseau",
+        g3Text: "Coût qu’une blockchain peut demander pour traiter une transaction.",
+        g4Title: "Phrase de récupération",
+        g4Text: "Ensemble secret de mots pouvant permettre de récupérer l’accès à un portefeuille.",
+        g5Title: "NFT",
+        g5Text: "Actif numérique enregistré sur une blockchain et doté de son propre identifiant.",
+        g6Title: "Staking",
+        g6Text: "Participation avec des actifs à certains mécanismes d’un réseau ou service, selon leurs conditions et risques.",
+        aboutTitle: "À propos de ce manuel",
+        aboutText: "Ce document est un guide général de BANK2.0. Les écrans et les fonctions peuvent évoluer avec les mises à jour. Pour toute décision concernant des fonds, fiez-vous toujours aux informations affichées par l’application et le réseau concerné.",
+        projectLabel: "Projet :",
+        projectLink: "Manual_Wallet_BANK2.0 sur GitHub",
+        footer: "BANK2.0 · Guide utilisateur · Utilisez les cryptoactifs avec prudence et vérifiez chaque opération."
+      },
+
+      de: {
+        language: "Sprache",
+        repo: "Repository ↗",
+        downloadPdf: "PDF herunterladen",
+        eyebrow: "Benutzerhandbuch",
+        heroTitle: "Dein Leitfaden für <span>BANK2.0</span>",
+        heroText: "Lerne die App kennen, richte deine Wallet ein, empfange und sende Assets, entdecke verfügbare Funktionen und schütze deine Zugangsdaten.",
+        start: "Loslegen",
+        securityButton: "Sicherheitstipps lesen",
+        noticeTitle: "Bevor du beginnst:",
+        noticeText: "Mit BANK2.0 kannst du mit Krypto-Assets und Diensten von Drittanbietern interagieren. Netzwerke, Gebühren, Salden, Bestätigungen und Verfügbarkeit hängen von der jeweiligen Blockchain und der aktuellen App-Konfiguration ab. Prüfe jeden Vorgang vor der Bestätigung.",
+        tocAria: "Inhalt des Handbuchs",
+        toc: "In diesem Handbuch",
+        navGettingStarted: "Erste Schritte",
+        navWallet: "Wallet und Netzwerke",
+        navReceive: "Assets empfangen",
+        navSend: "Assets senden",
+        navNft: "NFTs und Märkte",
+        navStaking: "Staking",
+        navGames: "Spiele und Prämien",
+        navAlerts: "Hinweise und Nachrichten",
+        navContacts: "Kontakte",
+        navSecurity: "Sicherheit",
+        navHelp: "Hilfe und Probleme",
+        navGlossary: "Glossar",
+        s1Title: "1. Erste Schritte",
+        s1a: "Installiere BANK2.0 aus einer offiziellen Quelle und prüfe den Namen des Entwicklers.",
+        s1b: "Öffne die App und folge den angezeigten Anweisungen.",
+        s1c: "Richte eine Bildschirmsperre oder PIN ein, falls die App diese Option anbietet.",
+        s1d: "Lies Hinweise zum Erstellen, Importieren oder Wiederherstellen einer Wallet sorgfältig.",
+        s1e: "Prüfe vor einem Vorgang, welches Netzwerk und Asset du verwenden willst.",
+        s1Note: "Schaltflächennamen können sich je nach Version unterscheiden. Folge den Hinweisen deiner installierten Version.",
+        s2Title: "2. Wallet und Netzwerke",
+        s2Intro: "BANK2.0 ist als Krypto-Wallet mit Funktionen für mehrere Netzwerke konzipiert. Welche Assets verfügbar sind, hängt von Version und Konfiguration der App ab.",
+        s2CheckTitle: "Prüfe immer diese Angaben",
+        s2a: "Das ausgewählte Netzwerk muss zum Netzwerk der Empfängeradresse passen.",
+        s2b: "Das Asset muss in diesem Netzwerk unterstützt werden.",
+        s2c: "Dein Guthaben muss den Betrag und die Netzwerkgebühr abdecken.",
+        s2d: "Die Adresse muss vollständig sein und darf sich beim Kopieren nicht verändert haben.",
+        s2Warning: "Das Senden eines Assets über das falsche Netzwerk kann zum unwiederbringlichen Verlust führen.",
+        s3Title: "3. Assets empfangen",
+        s3a: "Öffne in der App die Funktion zum Empfangen oder Anzeigen deiner Adresse.",
+        s3b: "Wähle das richtige Asset und Netzwerk.",
+        s3c: "Kopiere die Adresse oder teile den QR-Code, falls verfügbar.",
+        s3d: "Bitte den Absender, vor dem Senden das Netzwerk zu prüfen.",
+        s3e: "Warte auf die erforderlichen Blockchain-Bestätigungen.",
+        s3Note: "Gib niemals Wiederherstellungsphrasen, private Schlüssel oder Zugangscodes weiter, um Geld zu empfangen. Bei der ersten Überweisung kannst du einen kleinen Testbetrag verwenden.",
+        s4Title: "4. Assets senden",
+        s4a: "Öffne die Funktion zum Senden von Krypto-Assets.",
+        s4b: "Wähle die Währung und das Netzwerk aus.",
+        s4c: "Gib die Zieladresse ein oder füge sie ein und prüfe die Zeichen.",
+        s4d: "Gib den Betrag ein und prüfe die in der App angezeigte Gebühr.",
+        s4e: "Lies die vollständige Zusammenfassung, bevor du den Vorgang autorisierst.",
+        s4f: "Speichere die Transaktions-ID, wenn du den Status prüfen möchtest.",
+        s4Note: "Auf einer Blockchain bestätigte Transaktionen lassen sich normalerweise nicht in der App abbrechen. Wenn etwas nicht stimmt, brich vor der Bestätigung ab.",
+        s5Title: "5. NFTs und Märkte",
+        s5Intro: "Die App enthält Ansichten für NFT-Sammlungen und je nach Netzwerk und aktivierten Funktionen auch für Verkäufe oder Auktionen. Einige Funktionen können unvollständig oder nicht verfügbar sein.",
+        s5CheckTitle: "Vor Kauf, Verkauf oder Gebot",
+        s5a: "Prüfe Netzwerk, Vertrag und NFT-Kennung.",
+        s5b: "Prüfe Preis, Zahlungsmittel und Gebühren.",
+        s5c: "Prüfe, welche Berechtigungen du in deiner Wallet erteilst.",
+        s5d: "Prüfe die Bedingungen und den Status in der App und auf der Blockchain.",
+        s5Warning: "Ein ähnliches Bild oder ein ähnlicher Name beweist nicht die Echtheit eines NFTs. Prüfe die Sammlung über vertrauenswürdige Quellen.",
+        s6Title: "6. Staking",
+        s6Intro: "Wenn aktiviert, zeigt der Staking-Bildschirm möglicherweise Optionen zur Teilnahme mit Assets. Lies die angezeigten Bedingungen, bevor du fortfährst.",
+        s6a: "Prüfe das unterstützte Asset und Netzwerk.",
+        s6b: "Prüfe Sperrfristen, Limits und mögliche Gebühren.",
+        s6c: "Informiere dich, wie und wann du das Asset abheben kannst.",
+        s6d: "Gehe nicht von garantierten Prämien aus.",
+        s7Title: "7. Spiele und Prämien",
+        s7Intro: "BANK2.0 enthält einen Bereich für Spiele und Aktivitäten. Verfügbarkeit von Partien, Mehrspielerfunktionen und Prämien kann von Version, Verbindung und konfigurierten Diensten abhängen.",
+        s7Games: "Zum Projekt gehören unter anderem Schach, Tetris, Tic-Tac-Toe, Parchís, Memory und weitere Minispiele. Beachte die Regeln im jeweiligen Spiel.",
+        s7Warning: "Eine Punktzahl bedeutet nicht automatisch eine Auszahlung. Prüfe die aktuellen Regeln und den Status einer Prämie in der App.",
+        s8Title: "8. Hinweise und Nachrichten",
+        s8Intro: "Die App kann ein Nachrichtenzentrum und Hinweise zu Kontoereignissen oder Funktionen bereitstellen. Prüfe unter Android auch die Systemberechtigungen für Benachrichtigungen.",
+        s8a: "Öffne die Benachrichtigung in BANK2.0, um ihren Kontext zu prüfen.",
+        s8b: "Öffne keine unerwarteten Links, die Schlüssel oder Wiederherstellungsphrasen verlangen.",
+        s8c: "Hinweise können verspätet eintreffen oder ausbleiben, wenn Berechtigungen oder Verbindung deaktiviert sind.",
+        s9Title: "9. Kontakte",
+        s9Intro: "Wenn du das Adressbuch der App verwendest, prüfe jede gespeicherte Adresse sorgfältig, bevor du Geld sendest. Ein Kontaktname garantiert nicht, dass die Adresse noch stimmt.",
+        s9Note: "Teile Kontaktdaten nur mit Zustimmung der anderen Person und prüfe die Android-Berechtigungen der App.",
+        s10Title: "10. Sicherheit und bewährte Methoden",
+        s10Card1Title: "Schütze deine Zugangsdaten",
+        s10Card1: "Gib deine PIN, Wiederherstellungsphrase oder privaten Schlüssel nicht weiter. Der Support sollte niemals danach fragen.",
+        s10Card2Title: "Schütze dein Gerät",
+        s10Card2: "Verwende eine Bildschirmsperre, installiere Updates und nutze die App nicht auf gemeinsam genutzten oder kompromittierten Geräten.",
+        s10Card3Title: "Prüfe jeden Vorgang",
+        s10Card3: "Prüfe Adresse, Netzwerk, Betrag, Gebühr und Berechtigungen vor der Bestätigung.",
+        s10Card4Title: "Vorsicht bei Zeitdruck",
+        s10Card4: "Ignoriere Nachrichten mit sicheren Gewinnversprechen oder Druck zu schnellen Überweisungen.",
+        s10Warning: "Wenn die App eine Wiederherstellungsphrase anzeigt, bewahre sie offline an einem privaten Ort auf. Wer sie erhält, könnte die zugehörigen Gelder kontrollieren.",
+        s11Title: "11. Hilfe und häufige Probleme",
+        faq1Q: "Der erwartete Kontostand wird nicht angezeigt",
+        faq1A: "Prüfe Netzwerk und Adresse, deine Internetverbindung und den Bestätigungsstatus der Transaktion. Die Aktualisierung kann etwas dauern.",
+        faq2Q: "Die Transaktion ist noch ausstehend",
+        faq2A: "Suche die Transaktions-ID mit einem vertrauenswürdigen Explorer für dieses Netzwerk. Die Bestätigungszeit hängt von der Blockchain und der Gebühr ab.",
+        faq3Q: "Ich kann eine Funktion nicht verwenden",
+        faq3A: "Aktualisiere die App aus einer offiziellen Quelle, prüfe die Verbindung und ob die Funktion für Netzwerk und Version verfügbar ist.",
+        faq4Q: "Ich glaube, Geld an eine falsche Adresse gesendet zu haben",
+        faq4A: "Bewahre die Transaktions-ID auf und kontaktiere den Empfänger oder den offiziellen Support, sofern vorhanden. Bestätigte Überweisungen lassen sich normalerweise nicht rückgängig machen.",
+        s11ContactTitle: "Wenn du Hilfe anforderst",
+        s11Contact: "Nenne App-Version, Gerät, Netzwerk und beschreibe das Problem. Veröffentliche keine Wiederherstellungsphrasen, privaten Schlüssel, PINs, Authentifizierungscodes oder vertraulichen persönlichen Angaben.",
+        s12Title: "12. Kurzes Glossar",
+        g1Title: "Blockchain",
+        g1Text: "Ein Netzwerk, das Transaktionen und weitere Daten verteilt speichert.",
+        g2Title: "Adresse",
+        g2Text: "Eine öffentliche Kennung, über die Assets in einem bestimmten Netzwerk empfangen werden.",
+        g3Title: "Netzwerkgebühr",
+        g3Text: "Kosten, die eine Blockchain für die Verarbeitung einer Transaktion verlangen kann.",
+        g4Title: "Wiederherstellungsphrase",
+        g4Text: "Eine geheime Wortfolge, mit der der Zugang zu einer Wallet wiederhergestellt werden kann.",
+        g5Title: "NFT",
+        g5Text: "Ein digitales Asset auf einer Blockchain mit eigener Kennung.",
+        g6Title: "Staking",
+        g6Text: "Teilnahme mit Assets an bestimmten Netzwerk- oder Dienstmechanismen, abhängig von Bedingungen und Risiken.",
+        aboutTitle: "Über dieses Handbuch",
+        aboutText: "Dieses Dokument ist eine allgemeine BANK2.0-Anleitung. Bildschirme und Funktionen können sich mit Updates ändern. Bei Entscheidungen über Geld gelten immer die Informationen der App und des jeweiligen Netzwerks.",
+        projectLabel: "Projekt:",
+        projectLink: "Manual_Wallet_BANK2.0 auf GitHub",
+        footer: "BANK2.0 · Benutzerhandbuch · Nutze Krypto-Assets vorsichtig und prüfe jeden Vorgang."
+      },
+
+      it: {
+        language: "Lingua",
+        repo: "Repository ↗",
+        downloadPdf: "Scarica PDF",
+        eyebrow: "Guida utente",
+        heroTitle: "La tua guida per usare <span>BANK2.0</span>",
+        heroText: "Scopri l’app, configura il tuo portafoglio, ricevi e invia asset, esplora gli strumenti disponibili e proteggi le tue credenziali.",
+        start: "Inizia",
+        securityButton: "Leggi i consigli di sicurezza",
+        noticeTitle: "Prima di iniziare:",
+        noticeText: "BANK2.0 consente di interagire con criptoasset e servizi di terze parti. Reti, commissioni, saldi, conferme e disponibilità dipendono da ogni blockchain e dalla configurazione attuale dell’app. Controlla ogni operazione prima di confermarla.",
+        tocAria: "Indice del manuale",
+        toc: "In questa guida",
+        navGettingStarted: "Per iniziare",
+        navWallet: "Portafoglio e reti",
+        navReceive: "Ricevere asset",
+        navSend: "Inviare asset",
+        navNft: "NFT e mercati",
+        navStaking: "Staking",
+        navGames: "Giochi e premi",
+        navAlerts: "Avvisi e messaggi",
+        navContacts: "Contatti",
+        navSecurity: "Sicurezza",
+        navHelp: "Aiuto e problemi",
+        navGlossary: "Glossario",
+        s1Title: "1. Per iniziare",
+        s1a: "Installa BANK2.0 da una fonte ufficiale e controlla il nome dello sviluppatore.",
+        s1b: "Apri l’app e segui le istruzioni visualizzate.",
+        s1c: "Configura il blocco schermo o un PIN, se l’app offre questa opzione.",
+        s1d: "Leggi attentamente gli avvisi sulla creazione, importazione o recupero del portafoglio.",
+        s1e: "Prima di effettuare un’operazione, identifica la rete e l’asset da utilizzare.",
+        s1Note: "I nomi dei pulsanti possono cambiare tra le versioni. Segui sempre gli avvisi mostrati dalla versione installata.",
+        s2Title: "2. Portafoglio e reti",
+        s2Intro: "BANK2.0 è progettata come un portafoglio crypto con funzioni per diverse reti. La disponibilità degli asset dipende dalla versione e dalla configurazione dell’app.",
+        s2CheckTitle: "Controlla sempre questi dati",
+        s2a: "La rete selezionata deve corrispondere a quella dell’indirizzo del destinatario.",
+        s2b: "L’asset deve essere supportato su quella rete.",
+        s2c: "Il saldo deve coprire l’importo e la commissione di rete.",
+        s2d: "L’indirizzo deve essere completo e non deve essere cambiato durante la copia.",
+        s2Warning: "Inviare un asset sulla rete sbagliata può causare la perdita irreversibile dei fondi.",
+        s3Title: "3. Ricevere asset",
+        s3a: "Apri nell’app l’opzione per ricevere o visualizzare il tuo indirizzo.",
+        s3b: "Seleziona l’asset e la rete corretti.",
+        s3c: "Copia l’indirizzo o condividi il codice QR, se disponibile.",
+        s3d: "Chiedi al mittente di verificare la rete prima dell’invio.",
+        s3e: "Attendi le conferme necessarie sulla blockchain.",
+        s3Note: "Non condividere mai frasi di recupero, chiavi private o codici di accesso per ricevere fondi. Per un primo trasferimento, puoi provare con un piccolo importo.",
+        s4Title: "4. Inviare asset",
+        s4a: "Apri la funzione per inviare criptoasset.",
+        s4b: "Scegli la valuta e la rete da usare.",
+        s4c: "Inserisci o incolla l’indirizzo di destinazione e controlla i caratteri.",
+        s4d: "Inserisci l’importo e verifica la commissione mostrata dall’app.",
+        s4e: "Leggi il riepilogo completo prima di autorizzare l’operazione.",
+        s4f: "Conserva l’ID della transazione per controllarne lo stato.",
+        s4Note: "Le transazioni confermate su una blockchain normalmente non possono essere annullate dall’app. Se qualcosa non corrisponde, fermati prima di confermare.",
+        s5Title: "5. NFT e mercati",
+        s5Intro: "L’app include schermate per consultare collezioni NFT e, in base alla rete e alle funzioni abilitate, esplorare vendite o aste. Alcune funzioni possono essere incomplete o non disponibili.",
+        s5CheckTitle: "Prima di acquistare, vendere o fare un’offerta",
+        s5a: "Verifica la rete, il contratto e l’identificativo dell’NFT.",
+        s5b: "Controlla prezzo, valuta di pagamento e commissioni.",
+        s5c: "Controlla quali autorizzazioni stai concedendo nel portafoglio.",
+        s5d: "Verifica le condizioni e lo stato dell’operazione nell’app e sulla blockchain.",
+        s5Warning: "Un’immagine o un nome simile non dimostrano che un NFT sia autentico. Verifica la collezione tramite fonti affidabili.",
+        s6Title: "6. Staking",
+        s6Intro: "Se abilitata, la schermata di staking può mostrare opzioni per partecipare con asset. Leggi le condizioni indicate prima di continuare.",
+        s6a: "Controlla l’asset e la rete supportati.",
+        s6b: "Verifica periodi di blocco, limiti ed eventuali commissioni.",
+        s6c: "Informati su come e quando è possibile ritirare l’asset.",
+        s6d: "Non considerare garantiti i premi.",
+        s7Title: "7. Giochi e premi",
+        s7Intro: "BANK2.0 include un’area dedicata a giochi e attività. Disponibilità delle partite, funzioni multigiocatore e premi possono dipendere dalla versione, dalla connessione e dai servizi configurati.",
+        s7Games: "Tra i giochi del progetto ci sono scacchi, Tetris, tris, parchís, memoria e altri minigiochi. Consulta le regole mostrate in ciascun gioco.",
+        s7Warning: "Non presumere che un punteggio comporti un pagamento. Controlla nell’app le regole attuali e lo stato di eventuali premi.",
+        s8Title: "8. Avvisi e messaggi",
+        s8Intro: "L’app può offrire un centro messaggi e notifiche relative all’account o alle sue funzioni. Su Android controlla anche le autorizzazioni di notifica del sistema.",
+        s8a: "Apri la notifica da BANK2.0 per verificarne il contesto.",
+        s8b: "Non aprire link inattesi che chiedono chiavi o frasi di recupero.",
+        s8c: "Gli avvisi possono arrivare in ritardo o non arrivare se autorizzazioni o connessione sono disattivate.",
+        s9Title: "9. Contatti",
+        s9Intro: "Se usi la rubrica dell’app, verifica attentamente ogni indirizzo salvato prima di inviare fondi. Il nome di un contatto non garantisce che l’indirizzo sia ancora corretto.",
+        s9Note: "Condividi i dati di contatto solo con il consenso dell’altra persona e controlla le autorizzazioni Android concesse all’app.",
+        s10Title: "10. Sicurezza e buone pratiche",
+        s10Card1Title: "Proteggi le credenziali",
+        s10Card1: "Non condividere PIN, frase di recupero o chiavi private. L’assistenza non dovrebbe mai chiederti questi dati.",
+        s10Card2Title: "Proteggi il dispositivo",
+        s10Card2: "Usa il blocco schermo, installa gli aggiornamenti ed evita dispositivi condivisi o compromessi.",
+        s10Card3Title: "Controlla ogni operazione",
+        s10Card3: "Verifica indirizzo, rete, importo, commissione e autorizzazioni prima di confermare.",
+        s10Card4Title: "Diffida dell’urgenza",
+        s10Card4: "Ignora messaggi che promettono guadagni garantiti o ti fanno pressione per trasferire rapidamente gli asset.",
+        s10Warning: "Se l’app mostra una frase di recupero, conservala offline in un luogo privato. Chiunque la ottenga potrebbe controllare i fondi associati.",
+        s11Title: "11. Aiuto e problemi comuni",
+        faq1Q: "Non vedo il saldo previsto",
+        faq1A: "Controlla la rete e l’indirizzo selezionati, la connessione Internet e lo stato di conferma della transazione. L’aggiornamento dei dati può richiedere tempo.",
+        faq2Q: "La transazione è ancora in sospeso",
+        faq2A: "Cerca l’ID della transazione con un explorer affidabile per quella rete. I tempi dipendono dalla blockchain e dalla commissione pagata.",
+        faq3Q: "Non riesco a usare una funzione",
+        faq3A: "Aggiorna l’app da una fonte ufficiale, controlla la connessione e verifica che la funzione sia disponibile per la tua rete e versione.",
+        faq4Q: "Credo di aver inviato fondi all’indirizzo sbagliato",
+        faq4A: "Conserva l’ID della transazione e contatta il destinatario o l’assistenza ufficiale, se disponibile. I trasferimenti confermati generalmente non possono essere annullati.",
+        s11ContactTitle: "Quando chiedi aiuto",
+        s11Contact: "Indica versione dell’app, dispositivo, rete e descrizione del problema. Non pubblicare frasi di recupero, chiavi private, PIN, codici di autenticazione o informazioni personali sensibili.",
+        s12Title: "12. Breve glossario",
+        g1Title: "Blockchain",
+        g1Text: "Rete che registra transazioni e altri dati in modo distribuito.",
+        g2Title: "Indirizzo",
+        g2Text: "Identificativo pubblico usato per ricevere asset su una rete specifica.",
+        g3Title: "Commissione di rete",
+        g3Text: "Costo che una blockchain può richiedere per elaborare una transazione.",
+        g4Title: "Frase di recupero",
+        g4Text: "Insieme segreto di parole che può consentire di ripristinare l’accesso a un portafoglio.",
+        g5Title: "NFT",
+        g5Text: "Asset digitale registrato su una blockchain con un identificativo proprio.",
+        g6Title: "Staking",
+        g6Text: "Partecipazione con asset a determinati meccanismi di rete o servizio, soggetta a condizioni e rischi.",
+        aboutTitle: "Informazioni su questo manuale",
+        aboutText: "Questo documento è una guida generale a BANK2.0. Schermate e funzioni possono cambiare con gli aggiornamenti. Per le decisioni sui fondi, fai sempre riferimento alle informazioni dell’app e della rete interessata.",
+        projectLabel: "Progetto:",
+        projectLink: "Manual_Wallet_BANK2.0 su GitHub",
+        footer: "BANK2.0 · Guida utente · Usa i criptoasset con attenzione e verifica ogni operazione."
+      },
+
+      pt: {
+        language: "Idioma",
+        repo: "Repositório ↗",
+        downloadPdf: "Baixar PDF",
+        eyebrow: "Guia do usuário",
+        heroTitle: "Seu guia para usar o <span>BANK2.0</span>",
+        heroText: "Conheça o aplicativo, configure sua carteira, receba e envie ativos, explore as ferramentas disponíveis e proteja suas credenciais.",
+        start: "Começar",
+        securityButton: "Ler dicas de segurança",
+        noticeTitle: "Antes de começar:",
+        noticeText: "O BANK2.0 permite interagir com criptoativos e serviços de terceiros. Redes, taxas, saldos, confirmações e disponibilidade dependem de cada blockchain e da configuração atual do aplicativo. Revise cada operação antes de confirmá-la.",
+        tocAria: "Conteúdo do manual",
+        toc: "Neste guia",
+        navGettingStarted: "Primeiros passos",
+        navWallet: "Carteira e redes",
+        navReceive: "Receber ativos",
+        navSend: "Enviar ativos",
+        navNft: "NFTs e mercados",
+        navStaking: "Staking",
+        navGames: "Jogos e recompensas",
+        navAlerts: "Alertas e mensagens",
+        navContacts: "Contatos",
+        navSecurity: "Segurança",
+        navHelp: "Ajuda e problemas",
+        navGlossary: "Glossário",
+        s1Title: "1. Primeiros passos",
+        s1a: "Instale o BANK2.0 de uma fonte oficial e confira o nome do desenvolvedor.",
+        s1b: "Abra o aplicativo e siga as instruções exibidas na tela.",
+        s1c: "Configure o bloqueio de tela ou um PIN, se o aplicativo oferecer essa opção.",
+        s1d: "Leia com atenção os avisos sobre criação, importação ou recuperação da carteira.",
+        s1e: "Antes de operar, identifique a rede e o ativo que você pretende usar.",
+        s1Note: "Os nomes dos botões podem variar entre versões. Siga os avisos exibidos pela versão instalada.",
+        s2Title: "2. Carteira e redes",
+        s2Intro: "O BANK2.0 foi projetado como uma carteira cripto com funções para várias redes. A disponibilidade dos ativos depende da versão e da configuração do aplicativo.",
+        s2CheckTitle: "Sempre confira estes dados",
+        s2a: "A rede selecionada deve corresponder à rede do endereço de destino.",
+        s2b: "O ativo precisa ser compatível com essa rede.",
+        s2c: "Seu saldo deve cobrir o valor e a taxa da rede.",
+        s2d: "O endereço deve estar completo e não pode ter sido alterado ao copiá-lo.",
+        s2Warning: "Enviar um ativo pela rede errada pode causar perda irreversível dos fundos.",
+        s3Title: "3. Receber ativos",
+        s3a: "Abra a opção de receber ou consultar seu endereço no aplicativo.",
+        s3b: "Selecione o ativo e a rede corretos.",
+        s3c: "Copie o endereço ou compartilhe o QR code, se disponível.",
+        s3d: "Peça ao remetente para verificar a rede antes de enviar.",
+        s3e: "Aguarde as confirmações necessárias na blockchain.",
+        s3Note: "Nunca compartilhe frases de recuperação, chaves privadas ou códigos de acesso para receber fundos. Para uma primeira transferência, considere testar com um valor pequeno.",
+        s4Title: "4. Enviar ativos",
+        s4a: "Abra a função de envio de criptoativos.",
+        s4b: "Escolha a moeda e a rede que pretende usar.",
+        s4c: "Digite ou cole o endereço de destino e confira os caracteres.",
+        s4d: "Informe o valor e confira a taxa mostrada pelo aplicativo.",
+        s4e: "Leia o resumo completo antes de autorizar a operação.",
+        s4f: "Guarde o identificador da transação para consultar seu status.",
+        s4Note: "Transações confirmadas em uma blockchain normalmente não podem ser canceladas pelo aplicativo. Se algo estiver incorreto, pare antes de confirmar.",
+        s5Title: "5. NFTs e mercados",
+        s5Intro: "O aplicativo inclui telas para consultar coleções de NFT e, conforme a rede e os recursos habilitados, explorar vendas ou leilões. Alguns recursos podem estar incompletos ou indisponíveis.",
+        s5CheckTitle: "Antes de comprar, vender ou dar um lance",
+        s5a: "Verifique a rede, o contrato e o identificador do NFT.",
+        s5b: "Confira o preço, a moeda de pagamento e as taxas.",
+        s5c: "Confira quais permissões você está aprovando na carteira.",
+        s5d: "Verifique as condições e o status da operação no aplicativo e na blockchain.",
+        s5Warning: "Uma imagem ou nome parecido não comprova que um NFT seja autêntico. Verifique a coleção usando fontes confiáveis.",
+        s6Title: "6. Staking",
+        s6Intro: "Se estiver habilitada, a tela de staking pode mostrar opções para participar com ativos. Leia as condições apresentadas antes de continuar.",
+        s6a: "Confira o ativo e a rede aceitos.",
+        s6b: "Verifique períodos de bloqueio, limites e possíveis taxas.",
+        s6c: "Entenda como e quando o ativo pode ser retirado.",
+        s6d: "Não considere as recompensas garantidas.",
+        s7Title: "7. Jogos e recompensas",
+        s7Intro: "O BANK2.0 inclui uma área de jogos e atividades. A disponibilidade de partidas, recursos multijogador e recompensas pode depender da versão, da conexão e dos serviços configurados.",
+        s7Games: "Alguns jogos do projeto incluem xadrez, Tetris, jogo da velha, parchís, memória e outros minijogos. Consulte as regras exibidas em cada jogo.",
+        s7Warning: "Não presuma que uma pontuação significa pagamento. Confira no aplicativo as regras atuais e o status de qualquer recompensa.",
+        s8Title: "8. Alertas e mensagens",
+        s8Intro: "O aplicativo pode oferecer uma central de mensagens e notificações sobre eventos da conta ou recursos. No Android, confira também as permissões de notificação do sistema.",
+        s8a: "Abra a notificação pelo BANK2.0 para verificar o contexto.",
+        s8b: "Não abra links inesperados que solicitem chaves ou frases de recuperação.",
+        s8c: "Os alertas podem atrasar ou não chegar se as permissões ou a conexão estiverem desativadas.",
+        s9Title: "9. Contatos",
+        s9Intro: "Se usar a agenda de contatos do aplicativo, confira cuidadosamente cada endereço salvo antes de enviar fundos. O nome de um contato não garante que o endereço ainda esteja correto.",
+        s9Note: "Compartilhe dados de contato somente com a autorização da outra pessoa e revise as permissões do Android concedidas ao aplicativo.",
+        s10Title: "10. Segurança e boas práticas",
+        s10Card1Title: "Proteja suas credenciais",
+        s10Card1: "Não compartilhe seu PIN, frase de recuperação ou chaves privadas. O suporte nunca deve pedir esses dados.",
+        s10Card2Title: "Proteja seu dispositivo",
+        s10Card2: "Use bloqueio de tela, instale atualizações e evite usar o aplicativo em dispositivos compartilhados ou comprometidos.",
+        s10Card3Title: "Confira cada operação",
+        s10Card3: "Verifique endereço, rede, valor, taxa e permissões antes de confirmar.",
+        s10Card4Title: "Desconfie da urgência",
+        s10Card4: "Ignore mensagens que prometam ganhos garantidos ou pressionem você a transferir ativos rapidamente.",
+        s10Warning: "Se o aplicativo mostrar uma frase de recuperação, guarde-a offline em local privado. Quem a obtiver poderá controlar os fundos associados.",
+        s11Title: "11. Ajuda e problemas comuns",
+        faq1Q: "Não consigo ver o saldo esperado",
+        faq1A: "Confira a rede e o endereço selecionados, sua conexão com a Internet e o status de confirmação da transação. Os dados podem levar algum tempo para atualizar.",
+        faq2Q: "A transação continua pendente",
+        faq2A: "Consulte o identificador da transação em um explorador confiável para essa rede. O prazo depende da blockchain e da taxa paga.",
+        faq3Q: "Não consigo usar um recurso",
+        faq3A: "Atualize o aplicativo por uma fonte oficial, confira a conexão e veja se o recurso está disponível para sua rede e versão.",
+        faq4Q: "Acho que enviei fundos para o endereço errado",
+        faq4A: "Guarde o identificador da transação e entre em contato com o destinatário ou com o suporte oficial, se disponível. Transferências confirmadas geralmente não podem ser revertidas.",
+        s11ContactTitle: "Ao pedir ajuda",
+        s11Contact: "Informe a versão do aplicativo, o dispositivo, a rede e uma descrição do problema. Não publique frases de recuperação, chaves privadas, PINs, códigos de autenticação ou dados pessoais sensíveis.",
+        s12Title: "12. Glossário breve",
+        g1Title: "Blockchain",
+        g1Text: "Rede que registra transações e outros dados de forma distribuída.",
+        g2Title: "Endereço",
+        g2Text: "Identificador público usado para receber ativos em uma rede específica.",
+        g3Title: "Taxa de rede",
+        g3Text: "Custo que uma blockchain pode exigir para processar uma transação.",
+        g4Title: "Frase de recuperação",
+        g4Text: "Conjunto secreto de palavras que pode restaurar o acesso a uma carteira.",
+        g5Title: "NFT",
+        g5Text: "Ativo digital registrado em uma blockchain com identificador próprio.",
+        g6Title: "Staking",
+        g6Text: "Participação com ativos em mecanismos de uma rede ou serviço, sujeita às condições e aos riscos correspondentes.",
+        aboutTitle: "Sobre este manual",
+        aboutText: "Este documento é um guia geral do BANK2.0. Telas e recursos podem mudar com as atualizações. Para decisões sobre fundos, considere sempre as informações exibidas pelo aplicativo e pela rede correspondente.",
+        projectLabel: "Projeto:",
+        projectLink: "Manual_Wallet_BANK2.0 no GitHub",
+        footer: "BANK2.0 · Guia do usuário · Use criptoativos com cuidado e verifique cada operação."
+      },
+
+      ru: {
+        language: "Язык",
+        repo: "Репозиторий ↗",
+        downloadPdf: "Скачать PDF",
+        eyebrow: "Руководство пользователя",
+        heroTitle: "Руководство по использованию <span>BANK2.0</span>",
+        heroText: "Изучите приложение, настройте кошелёк, получайте и отправляйте активы, знакомьтесь с доступными функциями и защищайте свои данные.",
+        start: "Начать",
+        securityButton: "Советы по безопасности",
+        noticeTitle: "Перед началом:",
+        noticeText: "BANK2.0 позволяет взаимодействовать с криптоактивами и сторонними сервисами. Сети, комиссии, балансы, подтверждения и доступность зависят от блокчейна и текущей конфигурации приложения. Проверяйте каждую операцию перед подтверждением.",
+        tocAria: "Содержание руководства",
+        toc: "В этом руководстве",
+        navGettingStarted: "Начало работы",
+        navWallet: "Кошелёк и сети",
+        navReceive: "Получение активов",
+        navSend: "Отправка активов",
+        navNft: "NFT и рынки",
+        navStaking: "Стейкинг",
+        navGames: "Игры и награды",
+        navAlerts: "Уведомления и сообщения",
+        navContacts: "Контакты",
+        navSecurity: "Безопасность",
+        navHelp: "Помощь и проблемы",
+        navGlossary: "Словарь",
+        s1Title: "1. Начало работы",
+        s1a: "Установите BANK2.0 из официального источника и проверьте имя разработчика.",
+        s1b: "Откройте приложение и следуйте инструкциям на экране.",
+        s1c: "Настройте блокировку экрана или PIN-код, если приложение предлагает такую возможность.",
+        s1d: "Внимательно читайте сообщения о создании, импорте или восстановлении кошелька.",
+        s1e: "Перед операцией определите сеть и актив, которые собираетесь использовать.",
+        s1Note: "Названия кнопок могут отличаться в разных версиях. Следуйте сообщениям установленной версии.",
+        s2Title: "2. Кошелёк и сети",
+        s2Intro: "BANK2.0 создан как криптокошелёк с функциями для нескольких сетей. Доступность активов зависит от версии и настроек приложения.",
+        s2CheckTitle: "Всегда проверяйте",
+        s2a: "Выбранная сеть должна совпадать с сетью адреса получателя.",
+        s2b: "Актив должен поддерживаться в этой сети.",
+        s2c: "Баланс должен покрывать сумму и сетевую комиссию.",
+        s2d: "Адрес должен быть полным и не измениться при копировании.",
+        s2Warning: "Отправка актива через неправильную сеть может привести к безвозвратной потере средств.",
+        s3Title: "3. Получение активов",
+        s3a: "Откройте в приложении функцию получения или просмотра адреса.",
+        s3b: "Выберите правильный актив и сеть.",
+        s3c: "Скопируйте адрес или поделитесь QR-кодом, если он доступен.",
+        s3d: "Попросите отправителя проверить сеть перед переводом.",
+        s3e: "Дождитесь необходимых подтверждений в блокчейне.",
+        s3Note: "Не сообщайте фразу восстановления, приватные ключи или коды доступа для получения средств. Для первого перевода можно использовать небольшую тестовую сумму.",
+        s4Title: "4. Отправка активов",
+        s4a: "Откройте функцию отправки криптоактивов.",
+        s4b: "Выберите валюту и сеть.",
+        s4c: "Введите или вставьте адрес получателя и проверьте символы.",
+        s4d: "Укажите сумму и проверьте комиссию в приложении.",
+        s4e: "Прочитайте полную сводку перед подтверждением операции.",
+        s4f: "Сохраните идентификатор транзакции для проверки её статуса.",
+        s4Note: "Подтверждённые в блокчейне транзакции обычно нельзя отменить через приложение. Если данные не совпадают, остановитесь до подтверждения.",
+        s5Title: "5. NFT и рынки",
+        s5Intro: "В приложении есть экраны для просмотра коллекций NFT и, в зависимости от сети и включённых функций, продаж или аукционов. Некоторые функции могут быть недоступны или работать не полностью.",
+        s5CheckTitle: "Перед покупкой, продажей или ставкой",
+        s5a: "Проверьте сеть, контракт и идентификатор NFT.",
+        s5b: "Проверьте цену, валюту оплаты и комиссии.",
+        s5c: "Проверьте разрешения, которые вы предоставляете кошельку.",
+        s5d: "Проверьте условия и статус операции в приложении и блокчейне.",
+        s5Warning: "Похожее изображение или название не доказывает подлинность NFT. Проверяйте коллекцию по надёжным источникам.",
+        s6Title: "6. Стейкинг",
+        s6Intro: "Если функция включена, экран стейкинга может показывать варианты участия с активами. Перед продолжением прочитайте условия.",
+        s6a: "Проверьте поддерживаемые актив и сеть.",
+        s6b: "Проверьте сроки блокировки, ограничения и возможные комиссии.",
+        s6c: "Уточните, как и когда можно вывести актив.",
+        s6d: "Не считайте награды гарантированными.",
+        s7Title: "7. Игры и награды",
+        s7Intro: "В BANK2.0 есть раздел игр и занятий. Доступность матчей, многопользовательских функций и наград зависит от версии, подключения и настроенных сервисов.",
+        s7Games: "В проект входят шахматы, Tetris, крестики-нолики, парчис, игры на память и другие мини-игры. Ознакомьтесь с правилами внутри каждой игры.",
+        s7Warning: "Не предполагайте, что результат игры означает выплату. Проверяйте актуальные правила и статус награды в приложении.",
+        s8Title: "8. Уведомления и сообщения",
+        s8Intro: "В приложении может быть центр сообщений и уведомления о событиях аккаунта или функциях. На Android проверьте системные разрешения уведомлений.",
+        s8a: "Откройте уведомление из BANK2.0, чтобы проверить его контекст.",
+        s8b: "Не переходите по неожиданным ссылкам с просьбой указать ключи или фразу восстановления.",
+        s8c: "Уведомления могут задерживаться или не приходить, если отключены разрешения или соединение.",
+        s9Title: "9. Контакты",
+        s9Intro: "Если вы используете адресную книгу приложения, тщательно проверяйте каждый сохранённый адрес перед отправкой средств. Имя контакта не гарантирует, что адрес остаётся верным.",
+        s9Note: "Передавайте контактные данные только с разрешения другого человека и проверьте разрешения Android, выданные приложению.",
+        s10Title: "10. Безопасность и рекомендации",
+        s10Card1Title: "Защитите данные доступа",
+        s10Card1: "Не сообщайте PIN-код, фразу восстановления или приватные ключи. Поддержка не должна запрашивать эти данные.",
+        s10Card2Title: "Защитите устройство",
+        s10Card2: "Используйте блокировку экрана, устанавливайте обновления и избегайте общих или скомпрометированных устройств.",
+        s10Card3Title: "Проверяйте каждую операцию",
+        s10Card3: "Перед подтверждением проверьте адрес, сеть, сумму, комиссию и разрешения.",
+        s10Card4Title: "Остерегайтесь давления",
+        s10Card4: "Игнорируйте сообщения с обещаниями гарантированной выгоды или требованием срочно перевести активы.",
+        s10Warning: "Если приложение показывает фразу восстановления, храните её офлайн в личном месте. Получивший её может получить контроль над связанными средствами.",
+        s11Title: "11. Помощь и частые проблемы",
+        faq1Q: "Не вижу ожидаемый баланс",
+        faq1A: "Проверьте выбранные сеть и адрес, подключение к интернету и статус подтверждения транзакции. Обновление данных может занять время.",
+        faq2Q: "Транзакция всё ещё ожидает подтверждения",
+        faq2A: "Проверьте идентификатор транзакции в надёжном обозревателе нужной сети. Время подтверждения зависит от блокчейна и комиссии.",
+        faq3Q: "Не могу использовать функцию",
+        faq3A: "Обновите приложение из официального источника, проверьте подключение и доступность функции для вашей сети и версии.",
+        faq4Q: "Кажется, я отправил средства на неверный адрес",
+        faq4A: "Сохраните идентификатор транзакции и свяжитесь с получателем или официальной поддержкой, если она доступна. Подтверждённые переводы обычно нельзя отменить.",
+        s11ContactTitle: "При обращении за помощью",
+        s11Contact: "Укажите версию приложения, устройство, сеть и описание проблемы. Не публикуйте фразы восстановления, приватные ключи, PIN-коды, коды аутентификации или конфиденциальную личную информацию.",
+        s12Title: "12. Краткий словарь",
+        g1Title: "Блокчейн",
+        g1Text: "Сеть, распределённо записывающая транзакции и другие данные.",
+        g2Title: "Адрес",
+        g2Text: "Публичный идентификатор для получения активов в определённой сети.",
+        g3Title: "Сетевая комиссия",
+        g3Text: "Плата, которую блокчейн может взимать за обработку транзакции.",
+        g4Title: "Фраза восстановления",
+        g4Text: "Секретный набор слов, который может восстановить доступ к кошельку.",
+        g5Title: "NFT",
+        g5Text: "Цифровой актив в блокчейне с собственным идентификатором.",
+        g6Title: "Стейкинг",
+        g6Text: "Участие с активами в механизмах сети или сервиса на их условиях и с соответствующими рисками.",
+        aboutTitle: "Об этом руководстве",
+        aboutText: "Этот документ — общее руководство по BANK2.0. Экраны и функции могут меняться с обновлениями. При решениях о средствах всегда ориентируйтесь на сведения приложения и соответствующей сети.",
+        projectLabel: "Проект:",
+        projectLink: "Manual_Wallet_BANK2.0 на GitHub",
+        footer: "BANK2.0 · Руководство пользователя · Осторожно используйте криптоактивы и проверяйте каждую операцию."
+      },
+
+      zh: {
+        language: "语言",
+        repo: "代码仓库 ↗",
+        downloadPdf: "下载 PDF",
+        eyebrow: "用户指南",
+        heroTitle: "BANK2.0 使用指南",
+        heroText: "了解应用、设置钱包、接收和发送资产、探索可用功能，并保护您的凭据。",
+        start: "开始使用",
+        securityButton: "阅读安全提示",
+        noticeTitle: "开始之前：",
+        noticeText: "BANK2.0 可用于与加密资产及第三方服务交互。网络、费用、余额、确认状态和可用性取决于各区块链及应用当前配置。请在确认前检查每项操作。",
+        tocAria: "手册目录",
+        toc: "本指南",
+        navGettingStarted: "开始使用",
+        navWallet: "钱包和网络",
+        navReceive: "接收资产",
+        navSend: "发送资产",
+        navNft: "NFT 和市场",
+        navStaking: "质押",
+        navGames: "游戏和奖励",
+        navAlerts: "提醒和消息",
+        navContacts: "联系人",
+        navSecurity: "安全",
+        navHelp: "帮助和问题",
+        navGlossary: "术语表",
+        s1Title: "1. 开始使用",
+        s1a: "从官方来源安装 BANK2.0，并核实开发者名称。",
+        s1b: "打开应用并按照屏幕上的说明操作。",
+        s1c: "如果应用提供此选项，请设置屏幕锁或 PIN 码。",
+        s1d: "仔细阅读有关创建、导入或恢复钱包的提示。",
+        s1e: "操作前请确认要使用的网络和资产。",
+        s1Note: "不同版本的按钮名称可能不同。请始终遵循已安装版本显示的提示。",
+        s2Title: "2. 钱包和网络",
+        s2Intro: "BANK2.0 是一款支持多个网络功能的加密钱包。资产是否可用取决于应用版本和配置。",
+        s2CheckTitle: "请始终检查以下信息",
+        s2a: "所选网络必须与接收地址所属网络一致。",
+        s2b: "该资产必须受此网络支持。",
+        s2c: "余额必须足以支付金额和网络费用。",
+        s2d: "地址必须完整，复制时不能发生变化。",
+        s2Warning: "通过错误网络发送资产可能导致资金永久丢失。",
+        s3Title: "3. 接收资产",
+        s3a: "在应用中打开接收资产或查看地址的选项。",
+        s3b: "选择正确的资产和网络。",
+        s3c: "复制地址，或在可用时分享二维码。",
+        s3d: "发送方应在转账前核实网络。",
+        s3e: "等待区块链所需的确认。",
+        s3Note: "接收资金不需要分享助记词、私钥或访问码。首次转账时可考虑先用小额测试。",
+        s4Title: "4. 发送资产",
+        s4a: "打开加密资产发送功能。",
+        s4b: "选择要使用的币种和网络。",
+        s4c: "输入或粘贴目标地址，并检查字符。",
+        s4d: "输入金额并查看应用显示的费用。",
+        s4e: "授权前请阅读完整摘要。",
+        s4f: "如需查询状态，请保存交易 ID。",
+        s4Note: "区块链确认后的交易通常无法通过应用取消。如果信息不符，请勿确认。",
+        s5Title: "5. NFT 和市场",
+        s5Intro: "应用提供 NFT 收藏查看页面，并可根据网络和启用的功能浏览销售或拍卖。某些网络上的功能可能不完整或不可用。",
+        s5CheckTitle: "购买、出售或出价前",
+        s5a: "核实网络、合约和 NFT 标识。",
+        s5b: "检查价格、支付币种和费用。",
+        s5c: "确认钱包中需要授权的权限。",
+        s5d: "在应用和区块链上核实条件及操作状态。",
+        s5Warning: "相似的图片或名称不能证明 NFT 真实。请通过可信来源核实收藏系列。",
+        s6Title: "6. 质押",
+        s6Intro: "如果已启用，质押页面可能会显示使用资产参与的选项。继续前请阅读显示的条款。",
+        s6a: "核实支持的资产和网络。",
+        s6b: "检查锁定期限、限额和可能的费用。",
+        s6c: "了解如何以及何时可以取回资产。",
+        s6d: "不要将奖励视为保证收益。",
+        s7Title: "7. 游戏和奖励",
+        s7Intro: "BANK2.0 包含游戏和活动区域。游戏、多人功能和奖励是否可用取决于版本、网络连接和已配置的服务。",
+        s7Games: "项目包含国际象棋、俄罗斯方块、井字棋、帕奇西、记忆游戏和其他小游戏。请查看每款游戏内显示的规则。",
+        s7Warning: "不要假设得分就意味着付款。请在应用中查看当前规则和奖励状态。",
+        s8Title: "8. 提醒和消息",
+        s8Intro: "应用可能提供消息中心和账户事件通知。在 Android 系统中，也请检查通知权限。",
+        s8a: "从 BANK2.0 打开通知并确认其上下文。",
+        s8b: "不要打开索取密钥或助记词的意外链接。",
+        s8c: "如果权限或网络连接被关闭，提醒可能延迟或无法送达。",
+        s9Title: "9. 联系人",
+        s9Intro: "如果使用应用的联系人列表，转账前请仔细核实每个已保存的地址。联系人名称不能保证地址仍然正确。",
+        s9Note: "仅在对方同意后分享联系人信息，并检查授予应用的 Android 权限。",
+        s10Title: "10. 安全与最佳实践",
+        s10Card1Title: "保护凭据",
+        s10Card1: "不要分享 PIN、助记词或私钥。客服不应要求您提供这些信息。",
+        s10Card2Title: "保护设备",
+        s10Card2: "使用屏幕锁、安装更新，并避免在共享或已被入侵的设备上操作。",
+        s10Card3Title: "检查每笔操作",
+        s10Card3: "确认前核实地址、网络、金额、费用和权限。",
+        s10Card4Title: "警惕紧迫话术",
+        s10Card4: "忽略承诺保证收益或催促您快速转账的消息。",
+        s10Warning: "如果应用显示助记词，请离线保存在私密地点。获得助记词的人可能控制相关资金。",
+        s11Title: "11. 帮助和常见问题",
+        faq1Q: "看不到预期余额",
+        faq1A: "检查所选网络和地址、互联网连接以及交易确认状态。数据更新可能需要时间。",
+        faq2Q: "交易仍在等待中",
+        faq2A: "使用该网络可信的浏览器查询交易 ID。确认时间取决于区块链和支付的费用。",
+        faq3Q: "无法使用某项功能",
+        faq3A: "从官方来源更新应用，检查网络连接，并确认该功能适用于您的网络和版本。",
+        faq4Q: "我可能把资金发送到了错误地址",
+        faq4A: "保存交易 ID，并联系收款方或官方支持（如有）。已确认的转账通常无法撤销。",
+        s11ContactTitle: "寻求帮助时",
+        s11Contact: "请提供应用版本、设备、网络和问题描述。不要发布助记词、私钥、PIN、验证码或敏感个人信息。",
+        s12Title: "12. 简明术语表",
+        g1Title: "区块链",
+        g1Text: "以分布式方式记录交易和其他数据的网络。",
+        g2Title: "地址",
+        g2Text: "用于在特定网络接收资产的公开标识。",
+        g3Title: "网络费用",
+        g3Text: "区块链处理交易时可能收取的费用。",
+        g4Title: "助记词",
+        g4Text: "可用于恢复钱包访问权限的一组秘密单词。",
+        g5Title: "NFT",
+        g5Text: "记录在区块链上并具有独立标识的数字资产。",
+        g6Title: "质押",
+        g6Text: "根据网络或服务的条款和风险，使用资产参与某些机制。",
+        aboutTitle: "关于本手册",
+        aboutText: "本文档是 BANK2.0 的通用指南。界面和功能可能随更新而变化。涉及资金的决定请始终以应用及相关网络显示的信息为准。",
+        projectLabel: "项目：",
+        projectLink: "GitHub 上的 Manual_Wallet_BANK2.0",
+        footer: "BANK2.0 · 用户指南 · 请谨慎使用加密资产，并核实每项操作。"
+      },
+
+      ja: {
+        language: "言語",
+        repo: "リポジトリ ↗",
+        downloadPdf: "PDFをダウンロード",
+        eyebrow: "ユーザーガイド",
+        heroTitle: "BANK2.0 の使い方ガイド",
+        heroText: "アプリの使い方、ウォレットの設定、資産の受取と送金、利用可能な機能、認証情報の保護について説明します。",
+        start: "始める",
+        securityButton: "セキュリティのヒント",
+        noticeTitle: "始める前に：",
+        noticeText: "BANK2.0 では暗号資産やサードパーティサービスを利用できます。ネットワーク、手数料、残高、承認状況、利用可否は各ブロックチェーンとアプリの現在の設定によって異なります。確定する前に各操作を確認してください。",
+        tocAria: "マニュアルの目次",
+        toc: "このガイド",
+        navGettingStarted: "はじめに",
+        navWallet: "ウォレットとネットワーク",
+        navReceive: "資産の受取",
+        navSend: "資産の送金",
+        navNft: "NFT とマーケット",
+        navStaking: "ステーキング",
+        navGames: "ゲームと報酬",
+        navAlerts: "通知とメッセージ",
+        navContacts: "連絡先",
+        navSecurity: "セキュリティ",
+        navHelp: "ヘルプと問題",
+        navGlossary: "用語集",
+        s1Title: "1. はじめに",
+        s1a: "公式の配布元から BANK2.0 をインストールし、開発者名を確認してください。",
+        s1b: "アプリを開き、画面の指示に従ってください。",
+        s1c: "アプリに機能がある場合は、画面ロックまたは PIN を設定してください。",
+        s1d: "ウォレットの作成、インポート、復元に関する表示をよく読んでください。",
+        s1e: "操作前に、使用するネットワークと資産を確認してください。",
+        s1Note: "ボタン名はバージョンによって異なる場合があります。インストールしたバージョンの表示に従ってください。",
+        s2Title: "2. ウォレットとネットワーク",
+        s2Intro: "BANK2.0 は複数のネットワーク機能を備えた暗号資産ウォレットとして設計されています。資産の利用可否はアプリのバージョンと設定によります。",
+        s2CheckTitle: "必ず次の項目を確認してください",
+        s2a: "選択したネットワークが受取アドレスのネットワークと一致していること。",
+        s2b: "その資産が当該ネットワークに対応していること。",
+        s2c: "金額とネットワーク手数料をまかなえる残高があること。",
+        s2d: "アドレスが完全で、コピー時に変わっていないこと。",
+        s2Warning: "誤ったネットワークで資産を送ると、資金を取り戻せなくなる可能性があります。",
+        s3Title: "3. 資産を受け取る",
+        s3a: "アプリで受取またはアドレス表示の機能を開きます。",
+        s3b: "正しい資産とネットワークを選択します。",
+        s3c: "アドレスをコピーするか、利用できる場合は QR コードを共有します。",
+        s3d: "送信者に、送金前にネットワークを確認してもらいます。",
+        s3e: "ブロックチェーン上で必要な承認が完了するまで待ちます。",
+        s3Note: "資金を受け取るために、復元フレーズ、秘密鍵、アクセスコードを共有しないでください。初回の送金では少額で試すことを検討してください。",
+        s4Title: "4. 資産を送る",
+        s4a: "暗号資産の送金機能を開きます。",
+        s4b: "使用する通貨とネットワークを選びます。",
+        s4c: "送金先アドレスを入力または貼り付け、文字を確認します。",
+        s4d: "金額を入力し、アプリに表示された手数料を確認します。",
+        s4e: "承認する前に、概要全体を確認します。",
+        s4f: "状態を確認できるよう、トランザクション ID を保存します。",
+        s4Note: "ブロックチェーンで承認された取引は、通常アプリから取り消せません。内容が一致しない場合は確定しないでください。",
+        s5Title: "5. NFT とマーケット",
+        s5Intro: "アプリでは NFT コレクションを確認できます。ネットワークと有効な機能に応じて、販売やオークションを利用できる場合があります。一部のネットワークでは機能が不完全または利用できないことがあります。",
+        s5CheckTitle: "購入、販売、入札の前に",
+        s5a: "ネットワーク、コントラクト、NFT の識別子を確認します。",
+        s5b: "価格、支払い通貨、手数料を確認します。",
+        s5c: "ウォレットで許可する権限を確認します。",
+        s5d: "アプリとブロックチェーンで条件と操作状況を確認します。",
+        s5Warning: "似た画像や名前だけでは NFT の真正性を証明できません。信頼できる情報源でコレクションを確認してください。",
+        s6Title: "6. ステーキング",
+        s6Intro: "機能が有効な場合、ステーキング画面に資産を使った参加方法が表示されます。続行前に表示条件を読んでください。",
+        s6a: "対応する資産とネットワークを確認します。",
+        s6b: "ロック期間、制限、手数料の有無を確認します。",
+        s6c: "資産をいつ、どのように引き出せるか確認します。",
+        s6d: "報酬が保証されていると考えないでください。",
+        s7Title: "7. ゲームと報酬",
+        s7Intro: "BANK2.0 にはゲームとアクティビティのエリアがあります。対戦、マルチプレイヤー機能、報酬の利用可否はバージョン、接続、設定済みサービスによって異なります。",
+        s7Games: "プロジェクトにはチェス、テトリス、三目並べ、パルチス、記憶ゲームなどのミニゲームがあります。各ゲーム内のルールを確認してください。",
+        s7Warning: "スコアが支払いを意味するとは限りません。現在のルールと報酬の状態をアプリで確認してください。",
+        s8Title: "8. 通知とメッセージ",
+        s8Intro: "アカウントや機能に関するメッセージセンターと通知が提供される場合があります。Android のシステム通知権限も確認してください。",
+        s8a: "BANK2.0 から通知を開き、内容を確認します。",
+        s8b: "秘密鍵や復元フレーズを求める不審なリンクを開かないでください。",
+        s8c: "権限や接続が無効だと、通知が遅れたり届かなかったりする場合があります。",
+        s9Title: "9. 連絡先",
+        s9Intro: "アプリの連絡先帳を使う場合、送金前に保存済みアドレスを慎重に確認してください。連絡先名だけではアドレスが正しいとは限りません。",
+        s9Note: "相手の同意を得て連絡先情報を共有し、アプリに許可した Android 権限を確認してください。",
+        s10Title: "10. セキュリティと利用上の注意",
+        s10Card1Title: "認証情報を守る",
+        s10Card1: "PIN、復元フレーズ、秘密鍵を共有しないでください。サポートがこれらを尋ねることはありません。",
+        s10Card2Title: "端末を守る",
+        s10Card2: "画面ロックを使い、更新を適用し、共有端末や侵害された端末での操作を避けてください。",
+        s10Card3Title: "各操作を確認する",
+        s10Card3: "確定前にアドレス、ネットワーク、金額、手数料、権限を確認してください。",
+        s10Card4Title: "急かす連絡に注意する",
+        s10Card4: "利益を保証したり、急いで送金するよう迫ったりするメッセージを無視してください。",
+        s10Warning: "アプリに復元フレーズが表示された場合は、オフラインで個人的な場所に保管してください。入手した人が関連資金を操作できる可能性があります。",
+        s11Title: "11. ヘルプとよくある問題",
+        faq1Q: "想定した残高が表示されない",
+        faq1A: "選択したネットワークとアドレス、インターネット接続、取引の承認状況を確認してください。データ反映に時間がかかることがあります。",
+        faq2Q: "取引が保留中のまま",
+        faq2A: "そのネットワークの信頼できるエクスプローラーでトランザクション ID を調べてください。承認時間はブロックチェーンと手数料によって異なります。",
+        faq3Q: "機能を利用できない",
+        faq3A: "公式配布元からアプリを更新し、接続と、使用ネットワークおよびバージョンでの機能提供状況を確認してください。",
+        faq4Q: "誤ったアドレスに送金したかもしれない",
+        faq4A: "トランザクション ID を保存し、受取人または利用可能な公式サポートに連絡してください。承認済みの送金は通常取り消せません。",
+        s11ContactTitle: "問い合わせるとき",
+        s11Contact: "アプリのバージョン、端末、ネットワーク、問題の説明を伝えてください。復元フレーズ、秘密鍵、PIN、認証コード、機密性の高い個人情報を公開しないでください。",
+        s12Title: "12. 用語集",
+        g1Title: "ブロックチェーン",
+        g1Text: "取引やその他のデータを分散して記録するネットワーク。",
+        g2Title: "アドレス",
+        g2Text: "特定のネットワークで資産を受け取るための公開識別子。",
+        g3Title: "ネットワーク手数料",
+        g3Text: "取引処理のためにブロックチェーンが要求する場合のある費用。",
+        g4Title: "復元フレーズ",
+        g4Text: "ウォレットへのアクセスを復元できる秘密の単語列。",
+        g5Title: "NFT",
+        g5Text: "独自の識別子を持ち、ブロックチェーンに記録されたデジタル資産。",
+        g6Title: "ステーキング",
+        g6Text: "条件とリスクに従い、ネットワークやサービスの仕組みに資産を参加させること。",
+        aboutTitle: "このマニュアルについて",
+        aboutText: "この文書は BANK2.0 の一般ガイドです。画面や機能は更新によって変わる場合があります。資金に関する判断では、アプリと該当ネットワークに表示される情報を確認してください。",
+        projectLabel: "プロジェクト：",
+        projectLink: "GitHub の Manual_Wallet_BANK2.0",
+        footer: "BANK2.0 · ユーザーガイド · 暗号資産は慎重に扱い、各操作を確認してください。"
+      },
+
+      ar: {
+        language: "اللغة",
+        repo: "المستودع ↗",
+        downloadPdf: "تنزيل PDF",
+        eyebrow: "دليل المستخدم",
+        heroTitle: "دليلك لاستخدام <span>BANK2.0</span>",
+        heroText: "تعرّف على التطبيق، وأعد محفظتك، واستقبل الأصول وأرسلها، واستكشف الأدوات المتاحة، واحمِ بيانات الدخول.",
+        start: "ابدأ",
+        securityButton: "اقرأ نصائح الأمان",
+        noticeTitle: "قبل البدء:",
+        noticeText: "يتيح BANK2.0 التفاعل مع الأصول المشفرة وخدمات الجهات الخارجية. تعتمد الشبكات والرسوم والأرصدة والتأكيدات والتوافر على كل سلسلة كتل والإعداد الحالي للتطبيق. راجع كل عملية قبل تأكيدها.",
+        tocAria: "محتويات الدليل",
+        toc: "في هذا الدليل",
+        navGettingStarted: "البدء",
+        navWallet: "المحفظة والشبكات",
+        navReceive: "استلام الأصول",
+        navSend: "إرسال الأصول",
+        navNft: "الرموز غير القابلة للاستبدال والأسواق",
+        navStaking: "التخزين",
+        navGames: "الألعاب والمكافآت",
+        navAlerts: "التنبيهات والرسائل",
+        navContacts: "جهات الاتصال",
+        navSecurity: "الأمان",
+        navHelp: "المساعدة والمشكلات",
+        navGlossary: "المصطلحات",
+        s1Title: "1. البدء",
+        s1a: "ثبّت BANK2.0 من مصدر رسمي وتحقق من اسم المطوّر.",
+        s1b: "افتح التطبيق واتبع التعليمات الظاهرة على الشاشة.",
+        s1c: "أعدّ قفل الشاشة أو رمز PIN إذا كان التطبيق يوفر هذا الخيار.",
+        s1d: "اقرأ بعناية أي تنبيه عن إنشاء المحفظة أو استيرادها أو استعادتها.",
+        s1e: "حدد الشبكة والأصل اللذين ستستخدمهما قبل إجراء أي عملية.",
+        s1Note: "قد تختلف أسماء الأزرار بين الإصدارات. اتبع دائمًا التنبيهات التي يعرضها الإصدار المثبّت.",
+        s2Title: "2. المحفظة والشبكات",
+        s2Intro: "صُمم BANK2.0 كمحفظة للأصول المشفرة مع وظائف لشبكات متعددة. يعتمد توفر الأصول على إصدار التطبيق وإعداده.",
+        s2CheckTitle: "تحقق دائمًا من هذه التفاصيل",
+        s2a: "يجب أن تطابق الشبكة المحددة شبكة عنوان المستلم.",
+        s2b: "يجب أن يكون الأصل مدعومًا على تلك الشبكة.",
+        s2c: "تأكد من كفاية الرصيد للمبلغ ورسوم الشبكة.",
+        s2d: "تأكد من اكتمال العنوان وعدم تغيّره عند نسخه.",
+        s2Warning: "قد يؤدي إرسال أصل عبر شبكة خاطئة إلى فقدان الأموال نهائيًا.",
+        s3Title: "3. استلام الأصول",
+        s3a: "افتح خيار الاستلام أو عرض عنوانك في التطبيق.",
+        s3b: "اختر الأصل والشبكة الصحيحين.",
+        s3c: "انسخ العنوان أو شارك رمز QR إذا كان متاحًا.",
+        s3d: "اطلب من المرسل التحقق من الشبكة قبل الإرسال.",
+        s3e: "انتظر تأكيدات سلسلة الكتل المطلوبة.",
+        s3Note: "لا تشارك عبارة الاسترداد أو المفاتيح الخاصة أو رموز الدخول لاستلام الأموال. في أول تحويل، فكّر في تجربة مبلغ صغير.",
+        s4Title: "4. إرسال الأصول",
+        s4a: "افتح وظيفة إرسال الأصول المشفرة.",
+        s4b: "اختر العملة والشبكة اللتين ستستخدمهما.",
+        s4c: "أدخل عنوان الوجهة أو الصقه وتحقق من أحرفه.",
+        s4d: "أدخل المبلغ وراجع الرسوم التي يعرضها التطبيق.",
+        s4e: "اقرأ الملخص كاملًا قبل السماح بالعملية.",
+        s4f: "احتفظ بمعرّف المعاملة إذا أردت متابعة حالتها.",
+        s4Note: "لا يمكن عادةً إلغاء المعاملات المؤكدة على سلسلة الكتل من التطبيق. إذا لم تتطابق المعلومات، فتوقف قبل التأكيد.",
+        s5Title: "5. الرموز غير القابلة للاستبدال والأسواق",
+        s5Intro: "يتضمن التطبيق شاشات لعرض مجموعات NFT، وقد يتيح استكشاف المبيعات أو المزادات بحسب الشبكة والوظائف المفعلة. قد تكون بعض الوظائف غير مكتملة أو غير متاحة.",
+        s5CheckTitle: "قبل الشراء أو البيع أو المزايدة",
+        s5a: "تحقق من الشبكة والعقد ومعرّف NFT.",
+        s5b: "راجع السعر وعملة الدفع والرسوم.",
+        s5c: "تحقق من الأذونات التي توافق عليها في محفظتك.",
+        s5d: "راجع الشروط وحالة العملية في التطبيق وعلى سلسلة الكتل.",
+        s5Warning: "تشابه الصورة أو الاسم لا يثبت أصالة NFT. تحقق من المجموعة عبر مصادر موثوقة.",
+        s6Title: "6. التخزين",
+        s6Intro: "إذا كانت الوظيفة مفعلة، فقد تعرض شاشة التخزين خيارات للمشاركة بالأصول. اقرأ الشروط المعروضة قبل المتابعة.",
+        s6a: "تحقق من الأصل والشبكة المدعومين.",
+        s6b: "راجع فترات الحجز والحدود والرسوم المحتملة.",
+        s6c: "افهم كيف ومتى يمكن سحب الأصل.",
+        s6d: "لا تعتبر المكافآت مضمونة.",
+        s7Title: "7. الألعاب والمكافآت",
+        s7Intro: "يتضمن BANK2.0 قسمًا للألعاب والأنشطة. قد يعتمد توفر المباريات وميزات تعدد اللاعبين والمكافآت على الإصدار والاتصال والخدمات المعدّة.",
+        s7Games: "تشمل الألعاب في المشروع الشطرنج وTetris وإكس-أو والبارتشيسي وألعاب الذاكرة وألعابًا صغيرة أخرى. راجع القواعد داخل كل لعبة.",
+        s7Warning: "لا تفترض أن النتيجة تعني الحصول على دفعة. تحقق من القواعد الحالية وحالة أي مكافأة داخل التطبيق.",
+        s8Title: "8. التنبيهات والرسائل",
+        s8Intro: "قد يوفر التطبيق مركزًا للرسائل وإشعارات مرتبطة بالحساب أو وظائفه. على Android، راجع أيضًا أذونات إشعارات النظام.",
+        s8a: "افتح الإشعار من BANK2.0 للتحقق من سياقه.",
+        s8b: "لا تفتح روابط غير متوقعة تطلب مفاتيح أو عبارة الاسترداد.",
+        s8c: "قد تتأخر التنبيهات أو لا تصل إذا كانت الأذونات أو الشبكة معطلة.",
+        s9Title: "9. جهات الاتصال",
+        s9Intro: "إذا استخدمت دفتر جهات الاتصال في التطبيق، فتحقق بعناية من كل عنوان محفوظ قبل إرسال الأموال. اسم جهة الاتصال لا يضمن أن العنوان ما زال صحيحًا.",
+        s9Note: "شارك بيانات الاتصال بموافقة الشخص الآخر فقط، وراجع أذونات Android التي منحتها للتطبيق.",
+        s10Title: "10. الأمان وأفضل الممارسات",
+        s10Card1Title: "احمِ بيانات الدخول",
+        s10Card1: "لا تشارك رمز PIN أو عبارة الاسترداد أو المفاتيح الخاصة. لا ينبغي للدعم أن يطلب هذه البيانات.",
+        s10Card2Title: "احمِ جهازك",
+        s10Card2: "استخدم قفل الشاشة وثبّت التحديثات وتجنب استخدام التطبيق على أجهزة مشتركة أو مخترقة.",
+        s10Card3Title: "تحقق من كل عملية",
+        s10Card3: "تحقق من العنوان والشبكة والمبلغ والرسوم والأذونات قبل التأكيد.",
+        s10Card4Title: "احذر الاستعجال",
+        s10Card4: "تجاهل الرسائل التي تعد بأرباح مضمونة أو تضغط عليك لتحويل الأصول بسرعة.",
+        s10Warning: "إذا عرض التطبيق عبارة الاسترداد، فاحفظها دون اتصال في مكان خاص. من يحصل عليها قد يتمكن من التحكم بالأموال المرتبطة بها.",
+        s11Title: "11. المساعدة والمشكلات الشائعة",
+        faq1Q: "لا أرى الرصيد المتوقع",
+        faq1A: "تحقق من الشبكة والعنوان المحددين واتصال الإنترنت وحالة تأكيد المعاملة. قد يستغرق تحديث البيانات بعض الوقت.",
+        faq2Q: "المعاملة ما زالت معلقة",
+        faq2A: "ابحث عن معرّف المعاملة باستخدام مستكشف موثوق لتلك الشبكة. يعتمد وقت التأكيد على سلسلة الكتل والرسوم المدفوعة.",
+        faq3Q: "لا أستطيع استخدام إحدى الوظائف",
+        faq3A: "حدّث التطبيق من مصدر رسمي، وتحقق من الاتصال ومن توفر الوظيفة لشبكتك وإصدارك.",
+        faq4Q: "أعتقد أنني أرسلت الأموال إلى عنوان خاطئ",
+        faq4A: "احتفظ بمعرّف المعاملة واتصل بالمستلم أو بالدعم الرسمي إن توفر. لا يمكن عادةً عكس التحويلات المؤكدة.",
+        s11ContactTitle: "عند طلب المساعدة",
+        s11Contact: "اذكر إصدار التطبيق والجهاز والشبكة ووصف المشكلة. لا تنشر عبارات الاسترداد أو المفاتيح الخاصة أو رموز PIN أو رموز المصادقة أو معلومات شخصية حساسة.",
+        s12Title: "12. مسرد مختصر",
+        g1Title: "سلسلة الكتل",
+        g1Text: "شبكة تسجل المعاملات والبيانات الأخرى بطريقة موزعة.",
+        g2Title: "العنوان",
+        g2Text: "معرّف عام يُستخدم لاستلام الأصول على شبكة محددة.",
+        g3Title: "رسوم الشبكة",
+        g3Text: "تكلفة قد تطلبها سلسلة الكتل لمعالجة معاملة.",
+        g4Title: "عبارة الاسترداد",
+        g4Text: "مجموعة سرية من الكلمات قد تسمح باستعادة الوصول إلى المحفظة.",
+        g5Title: "NFT",
+        g5Text: "أصل رقمي مسجل على سلسلة كتل وله معرّف خاص.",
+        g6Title: "التخزين",
+        g6Text: "المشاركة بالأصول في آليات معينة لشبكة أو خدمة، مع الخضوع لشروطها ومخاطرها.",
+        aboutTitle: "حول هذا الدليل",
+        aboutText: "هذه الوثيقة دليل عام لاستخدام BANK2.0. قد تتغير الشاشات والوظائف مع التحديثات. عند اتخاذ قرارات تتعلق بالأموال، اعتمد دائمًا على المعلومات التي يعرضها التطبيق والشبكة المعنية.",
+        projectLabel: "المشروع:",
+        projectLink: "Manual_Wallet_BANK2.0 على GitHub",
+        footer: "BANK2.0 · دليل المستخدم · استخدم الأصول المشفرة بحذر وتحقق من كل عملية."
+      }
+    };
+
+    const languageSelect = document.getElementById("language");
+    const languageLabel = document.getElementById("language-label");
+    const downloadPdfButton = document.getElementById("download-pdf");
+
+    function setLanguage(language) {
+      const dict = translations[language] || translations.es;
+      const isRtl = language === "ar";
+
+      document.documentElement.lang = language;
+      document.documentElement.dir = isRtl ? "rtl" : "ltr";
+
+      document.querySelectorAll("[data-i18n]").forEach((element) => {
+        const key = element.dataset.i18n;
+        if (dict[key] !== undefined) {
+          element.innerHTML = dict[key];
+        }
+      });
+
+      document.querySelectorAll("[data-i18n-aria]").forEach((element) => {
+        const key = element.dataset.i18nAria;
+        if (dict[key] !== undefined) {
+          element.setAttribute("aria-label", dict[key]);
+        }
+      });
+
+      languageLabel.textContent = dict.language;
+
+      const repoLink = document.querySelector(".nav-right > a");
+      if (repoLink) repoLink.textContent = dict.repo;
+
+      const projectLink = document.querySelector("#version a");
+      if (projectLink) projectLink.textContent = dict.projectLink;
+
+      const titles = {
+        es: "Manual de usuario | BANK2.0",
+        en: "User manual | BANK2.0",
+        fr: "Guide utilisateur | BANK2.0",
+        de: "Benutzerhandbuch | BANK2.0",
+        it: "Manuale utente | BANK2.0",
+        pt: "Manual do usuário | BANK2.0",
+        ru: "Руководство пользователя | BANK2.0",
+        zh: "用户手册 | BANK2.0",
+        ja: "ユーザーマニュアル | BANK2.0",
+        ar: "دليل المستخدم | BANK2.0"
+      };
+
+      document.title = titles[language] || titles.es;
+
+      try {
+        localStorage.setItem("bank20-manual-language", language);
+      } catch (_) {
+        // El selector sigue funcionando aunque el navegador bloquee localStorage.
+      }
+    }
+
+    downloadPdfButton.addEventListener("click", () => {
+      // La impresión incluye el idioma que está actualmente renderizado.
+      window.print();
+    });
+
+    let savedLanguage = null;
+    try {
+      savedLanguage = localStorage.getItem("bank20-manual-language");
+    } catch (_) {
+      // Continúa con el idioma del navegador o español.
+    }
+
+    const browserLanguage = (navigator.language || "es")
+      .slice(0, 2)
+      .toLowerCase();
+
+    const initialLanguage = translations[savedLanguage]
+      ? savedLanguage
+      : (translations[browserLanguage] ? browserLanguage : "es");
+
+    languageSelect.value = initialLanguage;
+    languageSelect.addEventListener("change", (event) => {
+      setLanguage(event.target.value);
+    });
+
+    setLanguage(initialLanguage);
+  </script>
 </body>
 </html>
