@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Manual de usuario de BANK2.0: guía para configurar y usar la billetera, administrar criptoactivos, explorar NFT y acceder a las demás funciones de la app.">
+  <meta name="theme-color" content="#090b14">
+  <title>Manual de usuario | BANK2.0</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090b14;
+      --surface: #111522;
+      --surface-2: #171d2d;
+      --text: #eef2ff;
+      --muted: #aab4ca;
+      --line: #293149;
+      --cyan: #62e5ee;
+      --violet: #ad91ff;
+      --green: #84e2b0;
+      --yellow: #ffda7a;
+      --red: #ff9090;
+      --max-width: 1120px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+                   Roboto, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 10% 0%, #38245a55, transparent 35rem),
+        radial-gradient(ellipse at 95% 15%, #07545c44, transparent 32rem),
+        var(--bg);
+      line-height: 1.7;
+    }
+
+    a { color: var(--cyan); }
+    a:hover { color: white; }
+
+    .container {
+      width: min(var(--max-width), calc(100% - 36px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      border-bottom: 1px solid var(--line);
+      background: #090b14eF;
+      backdrop-filter: blur(14px);
+    }
+
+    .nav {
+      min-height: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      color: var(--text);
+      font-weight: 850;
+      letter-spacing: .08em;
+      text-decoration: none;
+    }
+
+    .brand span { color: var(--cyan); }
+
+    .nav a:last-child {
+      font-size: .92rem;
+      text-decoration: none;
+    }
+
+    .hero {
+      padding: 82px 0 56px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 14px;
+      padding: 5px 12px;
+      border: 1px solid #62e5ee55;
+      border-radius: 999px;
+      color: var(--cyan);
+      background: #62e5ee0d;
+      font-size: .82rem;
+      font-weight: 750;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3 { line-height: 1.2; }
+    h1 {
+      max-width: 850px;
+      margin: 0;
+      font-size: clamp(2.4rem, 7vw, 5rem);
+      letter-spacing: -.055em;
+    }
+
+    h1 span {
+      color: var(--cyan);
+    }
+
+    .hero p {
+      max-width: 730px;
+      margin: 20px 0 0;
+      color: var(--muted);
+      font-size: 1.12rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 11px 17px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      color: var(--text);
+      background: var(--surface);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .button.primary {
+      border-color: transparent;
+      color: #041114;
+      background: var(--cyan);
+    }
+
+    .notice {
+      margin: 0 0 28px;
+      padding: 17px 19px;
+      border: 1px solid #ffda7a66;
+      border-radius: 14px;
+      color: #f9e8ba;
+      background: #ffda7a0d;
+    }
+
+    .notice strong { color: var(--yellow); }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+      padding-bottom: 70px;
+    }
+
+    aside {
+      position: sticky;
+      top: 88px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #111522dd;
+    }
+
+    aside h2 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+    }
+
+    aside ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    aside li + li { margin-top: 5px; }
+
+    aside a {
+      display: block;
+      padding: 5px 8px;
+      border-radius: 8px;
+      color: var(--muted);
+      font-size: .92rem;
+      text-decoration: none;
+    }
+
+    aside a:hover {
+      color: var(--text);
+      background: var(--surface-2);
+    }
+
+    main { min-width: 0; }
+
+    .section {
+      margin-bottom: 20px;
+      padding: clamp(20px, 4vw, 32px);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: linear-gradient(145deg, #151a29ee, #0f1320ee);
+    }
+
+    .section h2 {
+      margin: 0 0 12px;
+      font-size: clamp(1.45rem, 3vw, 2rem);
+      letter-spacing: -.025em;
+    }
+
+    .section h3 {
+      margin: 24px 0 8px;
+      font-size: 1.08rem;
+    }
+
+    .section p, .section li { color: var(--muted); }
+    .section p:first-of-type { margin-top: 0; }
+    .section ul, .section ol { padding-left: 22px; }
+    .section li + li { margin-top: 6px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .card {
+      padding: 17px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #0c101b;
+    }
+
+    .card h3 { margin: 0 0 7px; }
+    .card p { margin: 0; font-size: .95rem; }
+
+    .tag {
+      display: inline-block;
+      margin: 4px 5px 4px 0;
+      padding: 4px 9px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: .85rem;
+    }
+
+    .good { color: var(--green) !important; }
+    .warning { color: var(--yellow) !important; }
+
+    details {
+      margin-top: 10px;
+      padding: 13px 15px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #0c101b;
+    }
+
+    summary {
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    details p { margin-bottom: 0; }
+
+    .footer {
+      padding: 28px 0 44px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    @media (max-width: 800px) {
+      .layout { grid-template-columns: 1fr; }
+      aside { position: static; }
+      aside ul {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2px 8px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .container { width: min(100% - 24px, var(--max-width)); }
+      .hero { padding-top: 56px; }
+      .grid { grid-template-columns: 1fr; }
+      aside ul { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#inicio">BANK<span>2.0</span></a>
+      <a href="https://github.com/MaxStudiotoken/Manual_Wallet_BANK2.0">Repositorio del manual ↗</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <section class="hero" id="inicio">
+      <span class="eyebrow">Guía de usuario</span>
+      <h1>Tu guía para usar <span>BANK2.0</span></h1>
+      <p>
+        Aprende a orientarte por la aplicación, preparar tu billetera,
+        recibir y enviar activos, explorar las herramientas disponibles
+        y cuidar tus credenciales.
+      </p>
+      <div class="hero-actions">
+        <a class="button primary" href="#primeros-pasos">Empezar</a>
+        <a class="button" href="#seguridad">Leer consejos de seguridad</a>
+      </div>
+    </section>
+
+    <div class="notice">
+      <strong>Antes de empezar:</strong> BANK2.0 permite interactuar con
+      criptoactivos y servicios de terceros. Las redes, comisiones,
+      saldos, confirmaciones y disponibilidad dependen de cada blockchain
+      y de la configuración vigente de la aplicación. Revisa cada operación
+      antes de confirmarla.
+    </div>
+
+    <div class="layout">
+      <aside aria-label="Contenido del manual">
+        <h2>En esta guía</h2>
+        <ul>
+          <li><a href="#primeros-pasos">Primeros pasos</a></li>
+          <li><a href="#billetera">Billetera y redes</a></li>
+          <li><a href="#recibir">Recibir activos</a></li>
+          <li><a href="#enviar">Enviar activos</a></li>
+          <li><a href="#nft">NFT y mercados</a></li>
+          <li><a href="#staking">Staking</a></li>
+          <li><a href="#juegos">Juegos y recompensas</a></li>
+          <li><a href="#alertas">Alertas y mensajes</a></li>
+          <li><a href="#contactos">Contactos</a></li>
+          <li><a href="#seguridad">Seguridad</a></li>
+          <li><a href="#ayuda">Ayuda y problemas</a></li>
+          <li><a href="#glosario">Glosario</a></li>
+        </ul>
+      </aside>
+
+      <main>
+        <section class="section" id="primeros-pasos">
+          <h2>1. Primeros pasos</h2>
+          <ol>
+            <li>Instala BANK2.0 desde una fuente oficial y comprueba el nombre del desarrollador.</li>
+            <li>Abre la aplicación y sigue las instrucciones que aparezcan en pantalla.</li>
+            <li>Configura el bloqueo o PIN si la app ofrece esa opción.</li>
+            <li>Lee con calma cualquier aviso sobre creación, importación o recuperación de billetera.</li>
+            <li>Antes de operar, identifica la red y el activo que vas a utilizar.</li>
+          </ol>
+          <p>
+            Los nombres exactos de botones pueden cambiar entre versiones.
+            Sigue siempre los avisos que muestre la versión instalada.
+          </p>
+        </section>
+
+        <section class="section" id="billetera">
+          <h2>2. Billetera y redes</h2>
+          <p>
+            BANK2.0 está diseñada como una billetera de criptoactivos con
+            funciones para distintas redes. La disponibilidad de cada activo
+            depende de la versión y configuración de la aplicación.
+          </p>
+          <div>
+            <span class="tag">Bitcoin</span>
+            <span class="tag">Ethereum</span>
+            <span class="tag">Polygon</span>
+            <span class="tag">BNB Smart Chain</span>
+            <span class="tag">Solana</span>
+          </div>
+          <h3>Comprueba siempre estos datos</h3>
+          <ul>
+            <li>Que la red seleccionada coincida con la red de la dirección receptora.</li>
+            <li>Que el activo sea compatible con esa red.</li>
+            <li>Que tengas saldo suficiente para el importe y la comisión de red.</li>
+            <li>Que la dirección esté completa y no haya cambiado al copiarla.</li>
+          </ul>
+          <p class="warning">
+            Enviar un activo por una red equivocada puede causar la pérdida
+            irreversible de los fondos.
+          </p>
+        </section>
+
+        <section class="section" id="recibir">
+          <h2>3. Recibir activos</h2>
+          <ol>
+            <li>Abre la opción para recibir o consultar tu dirección en la app.</li>
+            <li>Selecciona el activo y la red correctos.</li>
+            <li>Copia la dirección o comparte el código QR, si está disponible.</li>
+            <li>Pide al remitente que verifique la red antes de enviar.</li>
+            <li>Espera las confirmaciones necesarias en la blockchain.</li>
+          </ol>
+          <p>
+            No compartas frases de recuperación, claves privadas ni códigos
+            de acceso para recibir fondos. Para una primera transferencia,
+            considera probar con una cantidad pequeña.
+          </p>
+        </section>
+
+        <section class="section" id="enviar">
+          <h2>4. Enviar activos</h2>
+          <ol>
+            <li>Abre la función de envío de criptoactivos.</li>
+            <li>Elige la moneda y la red que vas a usar.</li>
+            <li>Introduce o pega la dirección de destino y comprueba sus caracteres.</li>
+            <li>Especifica el importe y revisa la comisión que muestra la app.</li>
+            <li>Lee el resumen completo antes de autorizar la operación.</li>
+            <li>Guarda el identificador de transacción si necesitas consultar su estado.</li>
+          </ol>
+          <p>
+            Las transacciones confirmadas en una blockchain normalmente no
+            se pueden cancelar desde la app. Si algo no coincide, detente
+            antes de confirmar.
+          </p>
+        </section>
+
+        <section class="section" id="nft">
+          <h2>5. NFT y mercados</h2>
+          <p>
+            La aplicación incluye pantallas para consultar colecciones NFT y,
+            según la red y las funciones habilitadas, explorar ventas o subastas.
+            Algunas redes pueden mostrar funciones incompletas o no disponibles.
+          </p>
+          <h3>Antes de comprar, vender o pujar</h3>
+          <ul>
+            <li>Verifica la red, el contrato y el identificador del NFT.</li>
+            <li>Revisa el precio, la moneda de pago y las comisiones.</li>
+            <li>Comprueba qué permisos estás aprobando en tu billetera.</li>
+            <li>Confirma las condiciones y el estado de la operación en la app y en la blockchain.</li>
+          </ul>
+          <p class="warning">
+            Una imagen o nombre parecido no demuestra que un NFT sea auténtico.
+            Verifica la colección mediante fuentes confiables.
+          </p>
+        </section>
+
+        <section class="section" id="staking">
+          <h2>6. Staking</h2>
+          <p>
+            Si la función está habilitada, la pantalla de staking puede permitir
+            consultar opciones relacionadas con la participación de activos.
+            Lee las condiciones que aparezcan antes de continuar.
+          </p>
+          <ul>
+            <li>Comprueba el activo y la red admitidos.</li>
+            <li>Revisa periodos de bloqueo, límites y posibles comisiones.</li>
+            <li>Entiende cómo y cuándo se puede retirar el activo.</li>
+            <li>No consideres las recompensas como garantizadas.</li>
+          </ul>
+        </section>
+
+        <section class="section" id="juegos">
+          <h2>7. Juegos y recompensas</h2>
+          <p>
+            BANK2.0 incluye una zona de juegos y actividades. La disponibilidad
+            de partidas, funciones multijugador y recompensas puede depender
+            de la versión, la conexión y los servicios configurados.
+          </p>
+          <p>
+            Algunos juegos incluidos en el proyecto son ajedrez, Tetris,
+            tres en raya, parchís, memoria y otros minijuegos. Consulta las
+            reglas mostradas dentro de cada juego.
+          </p>
+          <p class="warning">
+            No des por hecho que una puntuación implica un pago. Comprueba en
+            la app las reglas vigentes y el estado de cualquier recompensa.
+          </p>
+        </section>
+
+        <section class="section" id="alertas">
+          <h2>8. Alertas y mensajes</h2>
+          <p>
+            La app puede ofrecer un centro de mensajes y notificaciones para
+            eventos relacionados con la cuenta o sus funciones. En Android,
+            revisa también los permisos de notificación del sistema.
+          </p>
+          <ul>
+            <li>Abre la notificación desde BANK2.0 para revisar su contexto.</li>
+            <li>No pulses enlaces inesperados que soliciten claves o frases de recuperación.</li>
+            <li>Las alertas pueden retrasarse o no llegar si se desactivan los permisos o la conexión.</li>
+          </ul>
+        </section>
+
+        <section class="section" id="contactos">
+          <h2>9. Contactos</h2>
+          <p>
+            Si usas la agenda de contactos de la app, verifica cuidadosamente
+            cada dirección guardada antes de enviar fondos. Un nombre de
+            contacto no garantiza que la dirección siga siendo correcta.
+          </p>
+          <p>
+            Comparte datos de contacto solo con permiso de la otra persona y
+            revisa los permisos de Android que hayas concedido a la aplicación.
+          </p>
+        </section>
+
+        <section class="section" id="seguridad">
+          <h2>10. Seguridad y buenas prácticas</h2>
+          <div class="grid">
+            <article class="card">
+              <h3>Protege tus credenciales</h3>
+              <p>No compartas tu PIN, frase de recuperación ni claves privadas. El equipo de soporte nunca debería pedirte esos datos.</p>
+            </article>
+            <article class="card">
+              <h3>Protege tu dispositivo</h3>
+              <p>Usa bloqueo de pantalla, instala actualizaciones y evita operar desde dispositivos compartidos o comprometidos.</p>
+            </article>
+            <article class="card">
+              <h3>Comprueba cada operación</h3>
+              <p>Verifica dirección, red, importe, comisión y permisos antes de confirmar.</p>
+            </article>
+            <article class="card">
+              <h3>Desconfía de la urgencia</h3>
+              <p>Ignora mensajes que prometan beneficios seguros o te presionen para transferir activos rápidamente.</p>
+            </article>
+          </div>
+          <p class="warning">
+            Si la aplicación te muestra una frase de recuperación, guárdala
+            fuera de línea en un lugar privado. Cualquiera que la obtenga
+            podría controlar los fondos asociados.
+          </p>
+        </section>
+
+        <section class="section" id="ayuda">
+          <h2>11. Ayuda y problemas frecuentes</h2>
+          <details>
+            <summary>No veo el saldo esperado</summary>
+            <p>Comprueba la red y la dirección seleccionadas, la conexión a Internet y el estado de confirmación de la transacción. Los datos pueden tardar en actualizarse.</p>
+          </details>
+          <details>
+            <summary>La transacción sigue pendiente</summary>
+            <p>Consulta el identificador de la transacción en un explorador confiable para esa red. El tiempo de confirmación depende de la blockchain y de la comisión pagada.</p>
+          </details>
+          <details>
+            <summary>No puedo usar una función</summary>
+            <p>Actualiza la app desde una fuente oficial, comprueba la conexión y revisa si la función está disponible para tu red y versión.</p>
+          </details>
+          <details>
+            <summary>Creo que envié fondos a una dirección equivocada</summary>
+            <p>Conserva el identificador de transacción y contacta con el destinatario o con el soporte oficial si existe. Las transferencias confirmadas generalmente no se pueden revertir.</p>
+          </details>
+          <h3>Al solicitar ayuda</h3>
+          <p>
+            Indica la versión de la app, el dispositivo, la red y una descripción
+            del problema. No publiques frases de recuperación, claves privadas,
+            PIN, códigos de autenticación ni información personal sensible.
+          </p>
+        </section>
+
+        <section class="section" id="glosario">
+          <h2>12. Glosario breve</h2>
+          <div class="grid">
+            <article class="card">
+              <h3>Blockchain</h3>
+              <p>Red que registra transacciones y otros datos de forma distribuida.</p>
+            </article>
+            <article class="card">
+              <h3>Dirección</h3>
+              <p>Identificador público que se utiliza para recibir activos en una red concreta.</p>
+            </article>
+            <article class="card">
+              <h3>Comisión de red</h3>
+              <p>Coste que puede requerir una blockchain para procesar una transacción.</p>
+            </article>
+            <article class="card">
+              <h3>Frase de recuperación</h3>
+              <p>Conjunto secreto de palabras que puede permitir recuperar el acceso a una billetera.</p>
+            </article>
+            <article class="card">
+              <h3>NFT</h3>
+              <p>Activo digital registrado en una blockchain con identificador propio.</p>
+            </article>
+            <article class="card">
+              <h3>Staking</h3>
+              <p>Participación de activos en ciertos mecanismos de una red o servicio, sujeta a sus condiciones y riesgos.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="version">
+          <h2>Acerca de este manual</h2>
+          <p>
+            Este documento es una guía general de BANK2.0. Las pantallas y
+            funciones pueden cambiar con las actualizaciones. Para decisiones
+            sobre fondos, manda siempre la información que muestra la app y la
+            red correspondiente.
+          </p>
+          <p>
+            Proyecto:
+            <a href="https://github.com/MaxStudiotoken/Manual_Wallet_BANK2.0">
+              Manual_Wallet_BANK2.0 en GitHub
+            </a>
+          </p>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      BANK2.0 · Manual de usuario · Usa criptoactivos con cuidado y verifica cada operación.
+    </div>
+  </footer>
+</body>
+</html>
